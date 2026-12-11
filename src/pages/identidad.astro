@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { withBase } from "../lib/noticias";
+---
+
+<BaseLayout title="Manual de Identidad — Salta IA">
+  <Header isHome={false} />
+
+  <main class="container" style="padding:36px 18px 64px;">
+    <h1 style="font-size:clamp(2rem,4vw,3rem); letter-spacing:-0.04em; margin:0 0 10px;">
+      Identidad Visual <span style="color:#ff3b30;">Salta IA.</span>
+    </h1>
+    <p style="color:var(--text-muted); max-width:680px; margin:0 0 30px;">
+      Sistema gráfico oficial del portal Salta IA: monograma geométrico SIA, paleta Rojo Señal, tipografía moderna y plantillas para redes sociales.
+    </p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-bottom:28px;">
+      <div style="background:linear-gradient(135deg,#ff3b30,#f50538); color:#fff; border-radius:16px; padding:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:200px;">
+        <img src={withBase("assets/logo-sia-white.svg")} height="68" alt="Salta IA Blanco" />
+        <small style="margin-top:12px; letter-spacing:0.18em; font-weight:700;">NOTICIAS REALES · IA</small>
+      </div>
+
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; display:grid; grid-template-columns:repeat(2,1fr); gap:10px;">
+        <div style="background:#FF3B30; color:#fff; border-radius:10px; padding:14px; font-size:0.76rem; font-weight:800;">Rojo Señal<br />#FF3B30</div>
+        <div style="background:#FFFFFF; color:#111; border:1px solid #e5e7eb; border-radius:10px; padding:14px; font-size:0.76rem; font-weight:800;">Blanco Puro<br />#FFFFFF</div>
+        <div style="background:#8C1919; color:#fff; border-radius:10px; padding:14px; font-size:0.76rem; font-weight:800;">Carmesí<br />#8C1919</div>
+        <div style="background:#F50538; color:#fff; border-radius:10px; padding:14px; font-size:0.76rem; font-weight:800;">Pulso IA<br />#F50538</div>
+      </div>
+    </div>
+
+    <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px;">
+      <img src={withBase("assets/brand-board-salta-ia.jpg")} alt="Brand Board Salta IA" style="border-radius:12px; width:100%;" />
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

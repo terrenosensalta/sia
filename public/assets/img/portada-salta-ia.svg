@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14161F"/>
+      <stop offset="55%" stop-color="#4A1217"/>
+      <stop offset="100%" stop-color="#8B1E24"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1.5">
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="0" y1="360" x2="1200" y2="360"/>
+    <line x1="0" y1="480" x2="1200" y2="480"/>
+    <line x1="200" y1="0" x2="200" y2="675"/>
+    <line x1="400" y1="0" x2="400" y2="675"/>
+    <line x1="600" y1="0" x2="600" y2="675"/>
+    <line x1="800" y1="0" x2="800" y2="675"/>
+    <line x1="1000" y1="0" x2="1000" y2="675"/>
+  </g>
+  <!-- Stylized Andean silhouette + AI spark -->
+  <path d="M0 540 L220 370 L390 470 L610 290 L820 450 L1020 330 L1200 460 L1200 675 L0 675 Z" fill="#111111" opacity="0.55"/>
+  <path d="M610 110 C616 175 640 198 705 205 C640 212 616 235 610 300 C604 235 580 212 515 205 C580 198 604 175 610 110 Z" fill="#FFFFFF" opacity="0.92"/>
+  <text x="90" y="595" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="4" opacity="0.9">SALTA IA · TECNOLOGÍA Y PERIODISMO</text>
+</svg>

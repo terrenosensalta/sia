@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#3F1D20"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <g fill="#8B1E24" opacity="0.85">
+    <rect x="140" y="420" width="90" height="170" rx="8"/>
+    <rect x="280" y="360" width="90" height="230" rx="8"/>
+    <rect x="420" y="310" width="90" height="280" rx="8"/>
+    <rect x="560" y="250" width="90" height="340" rx="8"/>
+    <rect x="700" y="190" width="90" height="400" rx="8"/>
+    <rect x="840" y="140" width="90" height="450" rx="8"/>
+  </g>
+  <polyline points="185,390 325,330 465,280 605,220 745,160 885,110" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="885" cy="110" r="14" fill="#F59E0B"/>
+  <text x="80" y="100" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="32" font-weight="800" letter-spacing="3">ECONOMÍA REGIONAL · NOA</text>
+</svg>

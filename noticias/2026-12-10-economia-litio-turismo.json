@@ -1,0 +1,34 @@
+{
+  "slug": "economia-regional-litio-turismo-exportaciones-salta",
+  "titulo": "Economía salteña: exportaciones mineras y turismo impulsan la actividad en el cierre del año",
+  "bajada": "Informes sectoriales destacan el crecimiento de proveedores locales y una proyección positiva de ocupación hotelera para la temporada de verano.",
+  "categoria": "Economía",
+  "autor": "Área Económica",
+  "fecha": "2026-12-10T14:00:00-03:00",
+  "tiempoLectura": "4 min",
+  "destacada": false,
+  "imagen": "assets/img/economia-salta.jpg",
+  "epigrafe": "Minería sustentable, logística y turismo consolidan los pilares productivos de la provincia.",
+  "resumenIA": [
+    "Las exportaciones vinculadas a la cadena minera y agroindustrial muestran un saldo favorable en el último trimestre.",
+    "Crece la participación de pymes salteñas en servicios de ingeniería, logística y tecnología aplicada.",
+    "El sector turístico anticipa reservas firmes en Capital, Cafayate y los Valles Calchaquíes."
+  ],
+  "contenido": [
+    "La economía de Salta cierra el año con dos motores claramente definidos: el sostenido dinamismo de la cadena de valor minera en la Puna y una agenda turística que mantiene altos niveles de consulta para las próximas vacaciones.",
+    "Cámaras empresariales remarcan que el desafío central para el próximo año será consolidar infraestructura energética y ferroviaria que permita bajar costos logísticos para las exportaciones del NOA.",
+    {
+      "tipo": "subtitulo",
+      "texto": "Impacto en pymes y empleo calificado"
+    },
+    "Empresas locales de software, mantenimiento industrial y servicios ambientales reportaron un incremento sostenido en la demanda de perfiles técnicos formados en universidades e institutos terciarios de la provincia.",
+    "En paralelo, el turismo gastronómico y vitivinícola en los Valles Calchaquíes continúa posicionando a Salta entre los destinos más elegidos del país."
+  ],
+  "etiquetas": [
+    "Economía",
+    "Litio",
+    "Turismo",
+    "Pymes",
+    "Exportaciones"
+  ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="siaGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF3B30"/>
+      <stop offset="100%" stop-color="#F50538"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#siaGrad)"/>
+  <!-- Geometric stencil SIA monogram -->
+  <g fill="#FFFFFF">
+    <!-- Bold geometric S -->
+    <path d="M51 39 H32 C24 39 20 43.5 20 50.5 C20 57 24 61 31 62.5 L41 64.5 C44.5 65.2 46 66.5 46 69 C46 72 43.5 73.5 39 73.5 H20 V83 H40 C49.5 83 55.5 78 55.5 69.5 C55.5 62.5 51.5 58 43.5 56.3 L34 54.4 C30.8 53.8 29.5 52.5 29.5 50.3 C29.5 48 31.5 46.8 35 46.8 H51 Z"/>
+    <!-- Vertical I bar -->
+    <rect x="61" y="39" width="10" height="44" rx="1.5"/>
+    <!-- Stencil A with crisp diagonal negative-space cut -->
+    <polygon points="88,39 75,83 85.5,83 92.5,58 99.5,83 110,83 97,39"/>
+    <circle cx="92.5" cy="76.5" r="4.2"/>
+  </g>
+</svg>

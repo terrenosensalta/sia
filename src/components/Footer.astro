@@ -1,0 +1,48 @@
+---
+import { withBase } from "../lib/noticias";
+---
+
+<footer class="snug-footer" id="footer-subscribe">
+  <div class="container snug-footer-grid">
+    <div class="sf-brand">
+      <img src={withBase("assets/logo-sia-white.svg")} height="40" alt="Salta IA" />
+      <p>© <span id="year"></span> Salta IA.<br />Salta Capital, Argentina.</p>
+    </div>
+
+    <div class="sf-links">
+      <a href={`${withBase("")}#Salta`}>Salta</a>
+      <a href={`${withBase("")}#Pol%C3%ADtica`}>Política</a>
+      <a href={`${withBase("")}#Econom%C3%ADa`}>Economía</a>
+      <a href={`${withBase("")}#Tecnolog%C3%ADa%20e%20IA`}>Tecnología e IA</a>
+      <a href={`${withBase("")}#Sociedad`}>Sociedad</a>
+      <a href={`${withBase("")}#Deportes`}>Deportes</a>
+      <a href={withBase("placas/generador.html")}>Placas Redes</a>
+      <a href={withBase("identidad/")}>Identidad</a>
+    </div>
+
+    <div class="sf-sub">
+      <div class="sf-follow">
+        <span>Seguinos:</span>
+        <a href={withBase("")}>IG</a>
+        <a href={withBase("")}>X</a>
+        <a href={withBase("")}>FB</a>
+        <a href={withBase("rss.xml")}>RSS</a>
+      </div>
+      <form id="newsletter-form" class="sf-form">
+        <input type="email" required placeholder="Tu correo electrónico" aria-label="Tu correo electrónico" />
+        <button type="submit">UNIRME</button>
+      </form>
+      <small id="newsletter-msg" class="sf-msg"></small>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById("newsletter-form") as HTMLFormElement | null;
+  const msg = document.getElementById("newsletter-msg");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (msg) msg.textContent = "¡Gracias! Te sumaste al resumen diario de Salta IA.";
+    form.reset();
+  });
+</script>

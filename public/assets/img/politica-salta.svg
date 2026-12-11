@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#18181B"/>
+  <rect x="0" y="560" width="1200" height="115" fill="#8B1E24"/>
+  <g fill="#E4E4E7" opacity="0.9">
+    <rect x="240" y="250" width="44" height="280" rx="4"/>
+    <rect x="370" y="250" width="44" height="280" rx="4"/>
+    <rect x="500" y="250" width="44" height="280" rx="4"/>
+    <rect x="630" y="250" width="44" height="280" rx="4"/>
+    <rect x="760" y="250" width="44" height="280" rx="4"/>
+    <rect x="890" y="250" width="44" height="280" rx="4"/>
+    <polygon points="180,235 588,110 996,235"/>
+    <rect x="190" y="530" width="800" height="30"/>
+  </g>
+  <text x="80" y="630" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="32" font-weight="800" letter-spacing="3">POLÍTICA Y LEGISLATURA · SALTA</text>
+</svg>

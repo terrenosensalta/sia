@@ -1,0 +1,32 @@
+{
+  "slug": "universidades-salta-talleres-gratuitos-ia-docentes-estudiantes",
+  "titulo": "Universidades y centros educativos de Salta lanzan talleres gratuitos de Inteligencia Artificial aplicada",
+  "bajada": "Las capacitaciones están orientadas a docentes, estudiantes y emprendedores que buscan incorporar herramientas de IA de forma práctica y ética.",
+  "categoria": "Sociedad",
+  "autor": "Redacción Sociedad",
+  "fecha": "2026-12-10T09:30:00-03:00",
+  "tiempoLectura": "3 min",
+  "destacada": false,
+  "imagen": "assets/img/tecnologia-ia.jpg",
+  "epigrafe": "Las jornadas combinan modalidad presencial en Capital y transmisión en vivo para el interior.",
+  "resumenIA": [
+    "El ciclo gratuito aborda automatización de tareas, análisis de datos y uso responsable de IA en el aula.",
+    "Habrá cupos presenciales y acceso virtual libre para localidades del interior provincial.",
+    "Las inscripciones permanecen abiertas durante toda la semana."
+  ],
+  "contenido": [
+    "Con el objetivo de achicar la brecha tecnológica y preparar a nuevas generaciones, instituciones educativas de Salta pusieron en marcha un ciclo de talleres abiertos sobre inteligencia artificial aplicada.",
+    "El programa incluye módulos prácticos sobre diseño de materiales didácticos, verificación de información digital y herramientas de productividad para pequeños comercios y emprendimientos.",
+    {
+      "tipo": "cita",
+      "texto": "Entender cómo funciona la inteligencia artificial es hoy una habilidad básica de ciudadanía digital."
+    },
+    "Los organizadores destacaron que todas las clases quedarán grabadas para facilitar el acceso desde cualquier punto de la provincia."
+  ],
+  "etiquetas": [
+    "Educación",
+    "Sociedad",
+    "Capacitación",
+    "IA"
+  ]
+}

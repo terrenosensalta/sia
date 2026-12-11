@@ -1,0 +1,86 @@
+---
+import "../styles/global.css";
+import { withBase } from "../lib/noticias";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  ogType?: "website" | "article";
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = "Portal digital de noticias de Salta y el NOA con resúmenes y análisis potenciados por Inteligencia Artificial.",
+  image = "assets/brand-board-salta-ia.jpg",
+  ogType = "website",
+  jsonLd,
+} = Astro.props;
+
+const ogImage = image.startsWith("http") ? image : withBase(image);
+---
+
+<!DOCTYPE html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href={withBase("assets/favicon.svg")} />
+    <link rel="alternate" type="application/rss+xml" title="Salta IA RSS" href={withBase("rss.xml")} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline>
+      (function () {
+        const saved = localStorage.getItem("salta-ia-theme");
+        const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      const dateEl = document.getElementById("live-date");
+      if (dateEl) {
+        const formatted = new Intl.DateTimeFormat("es-AR", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        }).format(new Date());
+        dateEl.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+      }
+
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const toggleBtn = document.getElementById("theme-toggle");
+      const syncLabel = () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (toggleBtn) toggleBtn.textContent = isDark ? "Modo claro" : "Modo oscuro";
+      };
+      syncLabel();
+
+      toggleBtn?.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("salta-ia-theme", next);
+        syncLabel();
+      });
+    </script>
+  </body>
+</html>

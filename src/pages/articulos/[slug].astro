@@ -1,0 +1,137 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { articleHref, formatFecha, sortNoticias, withBase, type NoticiaData } from "../../lib/noticias";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("noticias");
+  const all = sortNoticias(entries);
+  return all.map((noticia) => ({
+    params: { slug: noticia.slug },
+    props: {
+      noticia,
+      relacionadas: all.filter((n) => n.slug !== noticia.slug).slice(0, 3),
+    },
+  }));
+}
+
+interface Props {
+  noticia: NoticiaData;
+  relacionadas: NoticiaData[];
+}
+
+const { noticia, relacionadas } = Astro.props;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  headline: noticia.titulo,
+  description: noticia.bajada,
+  datePublished: noticia.fecha,
+  author: { "@type": "Person", name: noticia.autor },
+  publisher: { "@type": "Organization", name: "Salta IA" },
+};
+---
+
+<BaseLayout
+  title={`${noticia.titulo} — Salta IA`}
+  description={noticia.bajada}
+  image={noticia.imagen}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <Header isHome={false} />
+
+  <main class="container">
+    <article class="article-wrap">
+      <nav class="breadcrumb">
+        <a href={withBase("")}>Portada</a>
+        <span>/</span>
+        <a href={`${withBase("")}#${encodeURIComponent(noticia.categoria)}`}>{noticia.categoria}</a>
+      </nav>
+
+      <header class="article-header">
+        <div class="badges-row">
+          <span class="cat-badge">{noticia.categoria}</span>
+          {noticia.resumenIA.length > 0 && <span class="ia-badge">✦ Resumen IA verificado</span>}
+        </div>
+        <h1>{noticia.titulo}</h1>
+        <p class="article-lead">{noticia.bajada}</p>
+      </header>
+
+      <div class="article-meta-bar">
+        <div>
+          Por <strong>{noticia.autor}</strong> · {formatFecha(noticia.fecha, true)} · {noticia.tiempoLectura}
+        </div>
+        <div class="share-bar">
+          <a class="share-btn" id="share-wa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+          <a class="share-btn" id="share-x" target="_blank" rel="noopener" href="#">X</a>
+          <button class="share-btn" id="copy-link-btn" type="button">Copiar enlace</button>
+        </div>
+      </div>
+
+      <img class="article-hero-img" src={withBase(noticia.imagen)} alt={noticia.titulo} />
+      {noticia.epigrafe && <p class="article-caption">{noticia.epigrafe}</p>}
+
+      {noticia.resumenIA.length > 0 && (
+        <section class="ia-summary-box">
+          <h2>✦ Resumen IA en 3 puntos clave</h2>
+          <ul>
+            {noticia.resumenIA.map((punto) => <li>{punto}</li>)}
+          </ul>
+        </section>
+      )}
+
+      <div class="article-body">
+        {noticia.contenido.map((bloque) => {
+          if (typeof bloque === "string") return <p>{bloque}</p>;
+          if (bloque.tipo === "subtitulo") return <h2>{bloque.texto}</h2>;
+          if (bloque.tipo === "cita") return <blockquote>{bloque.texto}</blockquote>;
+          return <p>{bloque.texto}</p>;
+        })}
+      </div>
+
+      {noticia.etiquetas.length > 0 && (
+        <div class="tags-row">
+          {noticia.etiquetas.map((tag) => <span class="tag-pill">#{tag}</span>)}
+        </div>
+      )}
+    </article>
+
+    <section class="related-section">
+      <div class="section-header">
+        <h2 class="section-title">Más noticias en Salta IA</h2>
+      </div>
+      <div class="related-grid">
+        {relacionadas.map((n) => (
+          <article class="news-card">
+            <a class="news-card-media" href={articleHref(n.slug)}>
+              <img src={withBase(n.imagen)} alt={n.titulo} loading="lazy" />
+            </a>
+            <div class="news-card-body">
+              <span class="cat-badge">{n.categoria}</span>
+              <h3><a href={articleHref(n.slug)}>{n.titulo}</a></h3>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    const url = encodeURIComponent(window.location.href);
+    const text = encodeURIComponent(document.querySelector("h1")?.textContent || "Salta IA");
+    document.getElementById("share-wa")?.setAttribute("href", `https://wa.me/?text=${text}%20${url}`);
+    document.getElementById("share-x")?.setAttribute("href", `https://twitter.com/intent/tweet?text=${text}&url=${url}`);
+    const copyBtn = document.getElementById("copy-link-btn");
+    copyBtn?.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(window.location.href);
+      copyBtn.textContent = "¡Copiado!";
+      setTimeout(() => (copyBtn.textContent = "Copiar enlace"), 2000);
+    });
+  </script>
+</BaseLayout>

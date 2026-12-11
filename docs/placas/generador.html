@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Placas — Salta IA</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel: #13151c;
+      --border: #252834;
+      --text: #f8f9fa;
+      --muted: #9ca3af;
+      --accent: #ff3b30;
+      --pulse: #f50538;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+    }
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .top-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-brand a {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .top-brand a:hover { color: #fff; }
+    label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #0b0c10;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 66px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--pulse) 100%);
+      color: #fff;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .preview-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      gap: 14px;
+      overflow: auto;
+    }
+    canvas {
+      max-height: calc(100vh - 96px);
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      background: #0e0f12;
+    }
+    .hint { font-size: 0.82rem; color: var(--muted); }
+    @media (max-width: 960px) {
+      body { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="top-brand">
+      <img src="../assets/logo-sia-white.svg" height="34" alt="Salta IA">
+      <a href="../index.html">← Portal</a>
+    </div>
+
+    <div>
+      <label for="news-select">Cargar desde noticia publicada</label>
+      <select id="news-select">
+        <option value="">— Personalizada —</option>
+      </select>
+    </div>
+
+    <div class="row-2">
+      <div>
+        <label for="template-select">Plantilla Salta IA</label>
+        <select id="template-select">
+          <option value="breaking">Breaking Duotono Rojo</option>
+          <option value="editorial">Editorial Blanco & Rojo</option>
+          <option value="impact">Impacto Rojo (Marca)</option>
+        </select>
+      </div>
+      <div>
+        <label for="format-select">Formato</label>
+        <select id="format-select">
+          <option value="square">Cuadrado 1:1 (1080×1080)</option>
+          <option value="feed">Feed 4:5 (1080×1350)</option>
+          <option value="story">Story 9:16 (1080×1920)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div>
+        <label for="cat-input">Etiqueta / Sección</label>
+        <input id="cat-input" value="ÚLTIMO MOMENTO">
+      </div>
+      <div>
+        <label for="date-input">Fecha</label>
+        <input id="date-input" value="10 DIC 2026">
+      </div>
+    </div>
+
+    <div>
+      <label for="title-input">Titular principal</label>
+      <textarea id="title-input">Avanza el plan de semaforización inteligente en accesos a Salta Capital</textarea>
+    </div>
+
+    <div>
+      <label for="ia-input">Clave IA (bajada breve)</label>
+      <textarea id="ia-input" style="min-height:54px;">Sensores en tiempo real ajustan la onda verde para agilizar el tránsito en horas pico.</textarea>
+    </div>
+
+    <div>
+      <label for="photo-input">Foto de la noticia</label>
+      <input id="photo-input" type="file" accept="image/*">
+    </div>
+
+    <div>
+      <label for="footer-input">Usuario / Web</label>
+      <input id="footer-input" value="@salta.ia">
+    </div>
+
+    <button class="btn" id="download-btn" type="button">⬇ Descargar Placa PNG (HD)</button>
+  </aside>
+
+  <main class="preview-stage">
+    <canvas id="canvas" width="1080" height="1080"></canvas>
+    <div class="hint" id="dim-hint">Resolución real: 1080 × 1080 px</div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    const newsSelect = document.getElementById("news-select");
+    const templateSelect = document.getElementById("template-select");
+    const formatSelect = document.getElementById("format-select");
+    const catInput = document.getElementById("cat-input");
+    const dateInput = document.getElementById("date-input");
+    const titleInput = document.getElementById("title-input");
+    const iaInput = document.getElementById("ia-input");
+    const photoInput = document.getElementById("photo-input");
+    const footerInput = document.getElementById("footer-input");
+    const dimHint = document.getElementById("dim-hint");
+    const downloadBtn = document.getElementById("download-btn");
+
+    const FORMATS = {
+      square: { w: 1080, h: 1080, label: "1080 × 1080 px (Instagram / X 1:1)" },
+      feed: { w: 1080, h: 1350, label: "1080 × 1350 px (Instagram / Facebook 4:5)" },
+      story: { w: 1080, h: 1920, label: "1080 × 1920 px (Stories / WhatsApp 9:16)" },
+    };
+
+    const RED = "#FF3B30";
+    const PULSE = "#F50538";
+    const CRIMSON = "#8C1919";
+    const INK = "#0E0F12";
+
+    let currentImg = null;
+    let logoRed = null;
+    let logoWhite = null;
+    let newsList = [];
+
+    function loadImg(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapLines(ctx, text, maxWidth, maxLines) {
+      const words = (text || "").trim().split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+          if (lines.length === maxLines - 1) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines.slice(0, maxLines);
+    }
+
+    function drawCover(img, x, y, w, h, radius = 0) {
+      ctx.save();
+      if (radius > 0) {
+        roundRect(ctx, x, y, w, h, radius);
+        ctx.clip();
+      } else {
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+      }
+      if (img) {
+        const ir = img.width / img.height;
+        const br = w / h;
+        let dw, dh, dx, dy;
+        if (ir > br) {
+          dh = h; dw = h * ir; dx = x - (dw - w) / 2; dy = y;
+        } else {
+          dw = w; dh = w / ir; dx = x; dy = y - (dh - h) / 2;
+        }
+        ctx.drawImage(img, dx, dy, dw, dh);
+      } else {
+        const g = ctx.createLinearGradient(x, y, x + w, y + h);
+        g.addColorStop(0, "#1E1F26");
+        g.addColorStop(1, CRIMSON);
+        ctx.fillStyle = g;
+        ctx.fillRect(x, y, w, h);
+      }
+      ctx.restore();
+    }
+
+    function renderBreaking(W, H) {
+      const pad = 72;
+      drawCover(currentImg, 0, 0, W, H, 0);
+
+      // Dramatic Red Duotone + Dark Editorial Gradient (like CN Media News IG post)
+      ctx.save();
+      ctx.globalCompositeOperation = "multiply";
+      const tint = ctx.createLinearGradient(0, 0, 0, H);
+      tint.addColorStop(0, "#FF4A3F");
+      tint.addColorStop(0.65, "#9E161D");
+      tint.addColorStop(1, "#180507");
+      ctx.fillStyle = tint;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+
+      const scrim = ctx.createLinearGradient(0, 0, 0, H);
+      scrim.addColorStop(0, "rgba(14,15,18,0.45)");
+      scrim.addColorStop(0.42, "rgba(14,15,18,0.18)");
+      scrim.addColorStop(0.74, "rgba(14,15,18,0.82)");
+      scrim.addColorStop(1, "rgba(14,15,18,0.96)");
+      ctx.fillStyle = scrim;
+      ctx.fillRect(0, 0, W, H);
+
+      // Top bar: White SIA logo + date
+      if (logoWhite) ctx.drawImage(logoWhite, pad, 56, 210, 74);
+      ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = "rgba(255,255,255,0.8)";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText((dateInput.value || "").toUpperCase(), W - pad, 92);
+      ctx.textAlign = "left";
+
+      // Compute bottom-up content stack
+      const iaText = (iaInput.value || "").trim();
+      const titleSize = H >= 1900 ? 74 : H >= 1300 ? 64 : 58;
+      ctx.font = `800 ${titleSize}px "Plus Jakarta Sans", sans-serif`;
+      const titleLines = wrapLines(ctx, titleInput.value, W - pad * 2, 4);
+      const titleBlockH = titleLines.length * (titleSize * 1.12);
+
+      const footerY = H - 72;
+      const iaH = iaText ? 116 : 0;
+      const titleTop = footerY - iaH - titleBlockH - (iaText ? 54 : 38);
+
+      // Vibrant red BREAKING / Category pill
+      const cat = (catInput.value || "ÚLTIMO MOMENTO").toUpperCase();
+      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+      const catW = ctx.measureText(cat).width + 40;
+      ctx.fillStyle = RED;
+      roundRect(ctx, pad, titleTop - 68, catW, 46, 8);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textBaseline = "middle";
+      ctx.fillText(cat, pad + 20, titleTop - 45);
+
+      // Bold White Modern Sans Headline
+      ctx.font = `800 ${titleSize}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textBaseline = "top";
+      titleLines.forEach((line, i) => {
+        ctx.fillText(line, pad, titleTop + i * (titleSize * 1.12));
+      });
+
+      // Subtle Clave IA strip
+      if (iaText) {
+        const iaY = titleTop + titleBlockH + 24;
+        ctx.fillStyle = RED;
+        ctx.fillRect(pad, iaY, 6, 86);
+        ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = "#FF6B63";
+        ctx.fillText("✦ CLAVE IA", pad + 22, iaY + 2);
+        ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = "rgba(255,255,255,0.9)";
+        const iaLines = wrapLines(ctx, iaText, W - pad * 2 - 26, 2);
+        iaLines.forEach((l, i) => ctx.fillText(l, pad + 22, iaY + 30 + i * 32));
+      }
+
+      // Minimal footer
+      ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = "rgba(255,255,255,0.72)";
+      ctx.textBaseline = "middle";
+      ctx.fillText(footerInput.value || "@salta.ia", pad, footerY);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText("Noticias reales. Impacto real.", W - pad, footerY);
+      ctx.textAlign = "left";
+    }
+
+    function renderEditorial(W, H) {
+      const pad = 68;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, W, H);
+
+      // Right vertical vibrant red accent strip (billboard reference)
+      ctx.fillStyle = RED;
+      ctx.fillRect(W - 22, 0, 22, H);
+
+      // Header
+      if (logoRed) ctx.drawImage(logoRed, pad, 50, 210, 74);
+      ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = "#71717A";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText((dateInput.value || "").toUpperCase(), W - pad - 14, 86);
+      ctx.textAlign = "left";
+
+      // Clean rounded photo
+      const imgY = 152;
+      const imgH = H >= 1900 ? 780 : H >= 1300 ? 520 : 400;
+      const imgW = W - pad * 2 - 14;
+      drawCover(currentImg, pad, imgY, imgW, imgH, 24);
+
+      // Category pill
+      const cat = (catInput.value || "SALTA").toUpperCase();
+      ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+      const catW = ctx.measureText(cat).width + 36;
+      ctx.fillStyle = RED;
+      roundRect(ctx, pad + 24, imgY + 24, catW, 42, 8);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(cat, pad + 42, imgY + 45);
+
+      // Bold Ink Headline + red period accent
+      const titleY = imgY + imgH + 42;
+      const titleSize = H >= 1900 ? 64 : H >= 1300 ? 54 : 46;
+      ctx.font = `800 ${titleSize}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = INK;
+      ctx.textBaseline = "top";
+      const lines = wrapLines(ctx, titleInput.value, imgW, 3);
+      lines.forEach((line, i) => {
+        ctx.fillText(line, pad, titleY + i * (titleSize * 1.14));
+      });
+
+      // Clave IA dark card
+      const iaText = (iaInput.value || "").trim();
+      const footerY = H - 64;
+      if (iaText) {
+        const boxH = H >= 1900 ? 200 : 146;
+        const boxY = footerY - boxH - 36;
+        ctx.fillStyle = INK;
+        roundRect(ctx, pad, boxY, imgW, boxH, 18);
+        ctx.fill();
+        ctx.fillStyle = RED;
+        roundRect(ctx, pad, boxY, 10, boxH, 4);
+        ctx.fill();
+
+        ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = RED;
+        ctx.fillText("✦ CLAVE IA", pad + 30, boxY + 22);
+        ctx.font = '500 25px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = "#FFFFFF";
+        const iaLines = wrapLines(ctx, iaText, imgW - 60, 3);
+        iaLines.forEach((l, i) => ctx.fillText(l, pad + 30, boxY + 54 + i * 33));
+      }
+
+      ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = "#52525B";
+      ctx.textBaseline = "middle";
+      ctx.fillText(footerInput.value || "@salta.ia", pad, footerY);
+      ctx.textAlign = "right";
+      ctx.fillStyle = RED;
+      ctx.fillText("Leé la nota completa →", W - pad - 14, footerY);
+      ctx.textAlign = "left";
+    }
+
+    function renderImpact(W, H) {
+      const pad = 72;
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, RED);
+      g.addColorStop(0.6, PULSE);
+      g.addColorStop(1, CRIMSON);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle oversized geometric watermark
+      ctx.save();
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      ctx.font = '800 460px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("SIA", -20, H - 140);
+      ctx.restore();
+
+      if (logoWhite) ctx.drawImage(logoWhite, pad, 56, 210, 74);
+
+      // Category chip in ink black
+      const cat = (catInput.value || "SALTA IA").toUpperCase();
+      ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+      const catW = ctx.measureText(cat).width + 36;
+      ctx.fillStyle = INK;
+      roundRect(ctx, W - pad - catW, 70, catW, 42, 999);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textBaseline = "middle";
+      ctx.fillText(cat, W - pad - catW + 18, 91);
+
+      // Photo card with subtle shadow
+      const imgY = 170;
+      const imgH = H >= 1900 ? 720 : H >= 1300 ? 480 : 380;
+      drawCover(currentImg, pad, imgY, W - pad * 2, imgH, 26);
+
+      // Bold white headline
+      const titleY = imgY + imgH + 46;
+      const titleSize = H >= 1900 ? 68 : H >= 1300 ? 58 : 48;
+      ctx.font = `800 ${titleSize}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textBaseline = "top";
+      const lines = wrapLines(ctx, titleInput.value, W - pad * 2, 4);
+      lines.forEach((l, i) => ctx.fillText(l, pad, titleY + i * (titleSize * 1.12)));
+
+      const iaText = (iaInput.value || "").trim();
+      if (iaText) {
+        const iaY = titleY + lines.length * (titleSize * 1.12) + 28;
+        ctx.font = '500 27px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = "rgba(255,255,255,0.9)";
+        const iaLines = wrapLines(ctx, iaText, W - pad * 2, 3);
+        iaLines.forEach((l, i) => ctx.fillText(l, pad, iaY + i * 36));
+      }
+
+      const footerY = H - 68;
+      ctx.fillStyle = "rgba(255,255,255,0.3)";
+      ctx.fillRect(pad, footerY - 30, W - pad * 2, 2);
+      ctx.font = '700 23px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textBaseline = "middle";
+      ctx.fillText(footerInput.value || "@salta.ia", pad, footerY + 2);
+      ctx.textAlign = "right";
+      ctx.fillText("Informar. Analizar. Conectar.", W - pad, footerY + 2);
+      ctx.textAlign = "left";
+    }
+
+    function render() {
+      const fmt = FORMATS[formatSelect.value] || FORMATS.square;
+      canvas.width = fmt.w;
+      canvas.height = fmt.h;
+      dimHint.textContent = `Resolución real: ${fmt.label}`;
+
+      if (templateSelect.value === "editorial") {
+        renderEditorial(fmt.w, fmt.h);
+      } else if (templateSelect.value === "impact") {
+        renderImpact(fmt.w, fmt.h);
+      } else {
+        renderBreaking(fmt.w, fmt.h);
+      }
+    }
+
+    async function init() {
+      await document.fonts.ready;
+      logoRed = await loadImg("../assets/logo-sia.svg");
+      logoWhite = await loadImg("../assets/logo-sia-white.svg");
+      currentImg = await loadImg("../assets/img/salta-capital.jpg");
+
+      try {
+        const res = await fetch("../data/noticias.json");
+        const data = await res.json();
+        newsList = data.noticias || [];
+        newsList.forEach((n, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = `${n.categoria} · ${n.titulo.slice(0, 50)}...`;
+          newsSelect.appendChild(opt);
+        });
+      } catch {}
+
+      render();
+    }
+
+    newsSelect.addEventListener("change", async () => {
+      const idx = newsSelect.value;
+      if (idx === "") return;
+      const n = newsList[Number(idx)];
+      if (!n) return;
+      catInput.value = n.categoria.toUpperCase();
+      titleInput.value = n.titulo;
+      iaInput.value = (n.resumenIA && n.resumenIA[0]) || n.bajada || "";
+      dateInput.value = new Intl.DateTimeFormat("es-AR", { day: "2-digit", month: "short", year: "numeric" })
+        .format(new Date(n.fecha))
+        .toUpperCase();
+      currentImg = await loadImg(`../${n.imagen}`);
+      render();
+    });
+
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        currentImg = await loadImg(reader.result);
+        render();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    [templateSelect, formatSelect, catInput, dateInput, titleInput, iaInput, footerInput].forEach((el) => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      const link = document.createElement("a");
+      const slug = (titleInput.value || "placa-salta-ia")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .slice(0, 40);
+      link.download = `salta-ia-${templateSelect.value}-${formatSelect.value}-${slug}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    init();
+  </script>
+</body>
+</html>

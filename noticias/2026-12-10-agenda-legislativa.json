@@ -1,0 +1,32 @@
+{
+  "slug": "agenda-legislativa-presupuesto-modernizacion-estado",
+  "titulo": "Agenda legislativa: debaten iniciativas de transparencia digital y presupuesto para el próximo ejercicio",
+  "bajada": "Los bloques provinciales analizan partidas destinadas a salud, educación e infraestructura, junto a un proyecto para digitalizar trámites públicos.",
+  "categoria": "Política",
+  "autor": "Redacción Política",
+  "fecha": "2026-12-10T11:45:00-03:00",
+  "tiempoLectura": "3 min",
+  "destacada": false,
+  "imagen": "assets/img/politica-argentina.jpg",
+  "epigrafe": "El debate en comisiones reúne a representantes de los distintos departamentos de la provincia.",
+  "resumenIA": [
+    "Las comisiones parlamentarias revisan la distribución de fondos para obras en municipios del interior.",
+    "Un capítulo específico impulsa expedientes 100% digitales y tableros abiertos de seguimiento presupuestario.",
+    "Se esperan definiciones clave antes del cierre del período de sesiones."
+  ],
+  "contenido": [
+    "La Legislatura salteña transita semanas de intensa negociación política con eje en el presupuesto provincial y en un paquete de leyes orientadas a modernizar la gestión administrativa.",
+    "Legisladores de distintos departamentos pusieron énfasis en garantizar recursos previsibles para obras hídricas, equipamiento hospitalario y mantenimiento escolar en el interior.",
+    {
+      "tipo": "subtitulo",
+      "texto": "Datos abiertos y trazabilidad"
+    },
+    "Entre los puntos que cosechan mayor consenso figura la creación de portales de datos abiertos en formato reutilizable, que permitan a ciudadanos y periodistas auditar licitaciones y ejecución de partidas en tiempo real."
+  ],
+  "etiquetas": [
+    "Política",
+    "Legislatura",
+    "Presupuesto",
+    "Transparencia"
+  ]
+}

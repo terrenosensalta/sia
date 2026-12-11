@@ -1,0 +1,29 @@
+{
+  "slug": "startups-saltenas-inteligencia-artificial-agro-energia",
+  "titulo": "Startups salteñas desarrollan soluciones de IA para optimizar el riego agrícola y la energía solar",
+  "bajada": "Equipos de jóvenes ingenieros y programadores locales exportan software de monitoreo satelital desde la capital provincial.",
+  "categoria": "Tecnología e IA",
+  "autor": "Redacción Tech",
+  "fecha": "2026-12-09T14:40:00-03:00",
+  "tiempoLectura": "4 min",
+  "destacada": true,
+  "imagen": "assets/img/tecnologia-ia.jpg",
+  "epigrafe": "El polo tecnológico del NOA gana protagonismo con proyectos de alto impacto ambiental.",
+  "resumenIA": [
+    "Modelos predictivos locales permiten ahorrar hasta un 25% de agua en cultivos del Valle de Lerma.",
+    "Sensores conectados monitorean paneles solares en zonas de alta radiación de la Puna.",
+    "El ecosistema tech salteño suma nuevas rondas de mentoría e inversión privada."
+  ],
+  "contenido": [
+    "Un grupo de emprendimientos tecnológicos nacidos en Salta está aplicando visión por computadora y aprendizaje automático para resolver desafíos concretos del agro y las energías renovables.",
+    "Mediante imágenes satelitales y estaciones meteorológicas de bajo costo, las plataformas anticipan estrés hídrico en fincas y ajustan automáticamente los ciclos de riego.",
+    "Referentes del sector remarcan que el talento formado en la provincia ya compite de igual a igual en mercados regionales."
+  ],
+  "etiquetas": [
+    "Startups",
+    "IA",
+    "AgroTech",
+    "Energía Solar",
+    "Salta"
+  ]
+}

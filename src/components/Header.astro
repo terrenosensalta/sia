@@ -1,0 +1,105 @@
+---
+import { CATEGORIAS, withBase } from "../lib/noticias";
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = false } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="container header-top-inner">
+      <div class="h-left">
+        <button class="h-icon-btn" id="drawer-toggle" type="button" aria-label="Menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="h-socials">
+          <a href={withBase("placas/generador.html")}>Placas</a>
+          <a href={withBase("identidad/")}>Identidad</a>
+        </div>
+      </div>
+
+      <a class="brand-center" href={withBase("")} aria-label="Salta IA Portada">
+        <img class="logo-light" src={withBase("assets/logo-sia.svg")} alt="Salta IA" />
+        <img class="logo-dark" src={withBase("assets/logo-sia-white.svg")} alt="Salta IA" />
+      </a>
+
+      <div class="h-right">
+        <span class="h-date" id="live-date"></span>
+        {isHome ? (
+          <button class="h-icon-btn h-search-btn" id="search-toggle" type="button" aria-label="Buscar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <path d="m20 20-3.8-3.8"></path>
+            </svg>
+          </button>
+        ) : (
+          <a class="nav-action-btn nav-subscribe" href={withBase("")}>← Portada</a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <div class="header-nav-row">
+    <div class="container header-nav-inner">
+      <nav class="cat-bar" id="category-nav" aria-label="Secciones">
+        {CATEGORIAS.map((cat) =>
+          isHome ? (
+            <button
+              class:list={["cat-link", { active: cat === "Todas" }]}
+              data-category={cat}
+              type="button"
+            >
+              {cat === "Todas" ? "Portada" : cat}
+            </button>
+          ) : (
+            <a class="cat-link" href={cat === "Todas" ? withBase("") : `${withBase("")}#${encodeURIComponent(cat)}`}>
+              {cat === "Todas" ? "Portada" : cat}
+            </a>
+          )
+        )}
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-action-btn" id="theme-toggle" type="button">Modo oscuro</button>
+        <a class="nav-action-btn nav-subscribe" href="#footer-subscribe">Suscribirme</a>
+      </div>
+    </div>
+  </div>
+
+  {isHome && (
+    <div class="search-drawer" id="search-drawer" hidden>
+      <div class="container search-drawer-inner">
+        <input id="search-input" type="search" placeholder="Buscar noticias, temas o etiquetas en Salta IA..." aria-label="Buscar noticias" />
+        <button class="btn-clear" id="search-clear" type="button">Cerrar</button>
+      </div>
+    </div>
+  )}
+
+  <div class="menu-drawer" id="menu-drawer" hidden>
+    <div class="container menu-drawer-inner">
+      <a href={withBase("")}>Portada</a>
+      <a href={withBase("placas/generador.html")}>Generador de Placas</a>
+      <a href={withBase("identidad/")}>Manual de Identidad</a>
+      <a href={withBase("rss.xml")}>Feed RSS</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const drawerToggle = document.getElementById("drawer-toggle");
+  const menuDrawer = document.getElementById("menu-drawer");
+  const searchDrawer = document.getElementById("search-drawer");
+
+  drawerToggle?.addEventListener("click", () => {
+    if (!menuDrawer) return;
+    menuDrawer.hidden = !menuDrawer.hidden;
+    if (!menuDrawer.hidden && searchDrawer) searchDrawer.hidden = true;
+  });
+</script>

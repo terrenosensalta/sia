@@ -1,0 +1,37 @@
+{
+  "slug": "lanzamiento-salta-ia-portal-noticias-inteligencia-artificial",
+  "titulo": "Nace Salta IA: el nuevo portal digital que combina periodismo local con inteligencia artificial",
+  "bajada": "Con foco en la actualidad de la capital y el interior salteño, el medio incorpora resúmenes clave en tres puntos y herramientas de seguimiento en tiempo real.",
+  "categoria": "Tecnología e IA",
+  "autor": "Redacción Salta IA",
+  "fecha": "2026-12-10T18:30:00-03:00",
+  "tiempoLectura": "3 min",
+  "destacada": true,
+  "imagen": "assets/img/tecnologia-ia.jpg",
+  "epigrafe": "Salta IA propone una lectura más ágil, clara y verificada para lectores de toda la provincia.",
+  "resumenIA": [
+    "Salta IA inicia sus publicaciones con cobertura diaria de política, economía, sociedad, deportes y tecnología en la provincia.",
+    "Cada nota incluye un bloque de Resumen IA con las tres claves principales para informarse en menos de un minuto.",
+    "La plataforma funciona con arquitectura abierta y publicación instantánea vía GitHub Pages."
+  ],
+  "contenido": [
+    "El ecosistema informativo del norte argentino suma una nueva propuesta pensada para el ritmo actual de lectura. Salta IA debuta como un portal digital diseñado desde cero para ofrecer noticias claras, rápidas y con contexto local.",
+    "A diferencia de los sitios sobrecargados de anuncios invasivos, la plataforma prioriza la velocidad de carga en teléfonos móviles, la lectura limpia en modo claro u oscuro y la síntesis editorial mediante inteligencia artificial.",
+    {
+      "tipo": "subtitulo",
+      "texto": "Periodismo cercano con herramientas modernas"
+    },
+    "Cada artículo publicado incorpora un resumen estructurado en tres puntos clave, pensado para quienes necesitan entender lo esencial de una medida económica, un debate legislativo o un servicio urbano antes de profundizar en el desarrollo completo.",
+    {
+      "tipo": "cita",
+      "texto": "La tecnología no reemplaza al periodismo local: lo potencia para que la información llegue más rápido, mejor organizada y verificada a cada vecino de Salta."
+    },
+    "En las próximas semanas se sumarán nuevas secciones interactivas, seguimiento de temas clave de la agenda salteña y envíos diarios para lectores suscriptos."
+  ],
+  "etiquetas": [
+    "Salta",
+    "Inteligencia Artificial",
+    "Medios Digitales",
+    "NOA"
+  ]
+}

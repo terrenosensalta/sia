@@ -1,0 +1,510 @@
+{
+  "actualizado": "2026-12-11T00:32:42.209Z",
+  "noticias": [
+    {
+      "slug": "rdeco-que-condiciones-necesita-la-argentina-para-aprovechar-la-intel",
+      "titulo": "RDEco: qué condiciones necesita la Argentina para aprovechar la inteligencia artificial y atraer inversiones",
+      "bajada": "Actualidad de Tecnología e IA relevada desde Perfil para lectores de Salta y el Norte Argentino.",
+      "categoria": "Tecnología e IA",
+      "autor": "Redacción Salta IA · vía Perfil",
+      "fecha": "2026-12-10T22:18:45.000Z",
+      "tiempoLectura": "2 min",
+      "destacada": false,
+      "imagen": "assets/img/tecnologia-ia.jpg",
+      "epigrafe": "Fuente original: Perfil (Google News Argentina).",
+      "resumenIA": [
+        "Tema central en Tecnología e IA: RDEco: qué condiciones necesita la Argentina para aprovechar la inteligencia artificial y atraer inversiones.",
+        "Información relevada en tiempo real desde Perfil vía Google News Argentina.",
+        "Seguimiento editorial actualizado para la audiencia de Salta IA."
+      ],
+      "contenido": [
+        "Actualidad de Tecnología e IA relevada desde Perfil para lectores de Salta y el Norte Argentino.",
+        {
+          "tipo": "subtitulo",
+          "texto": "Contexto y seguimiento"
+        },
+        "Esta cobertura forma parte del monitoreo automatizado de Google News Argentina integrado en Salta IA. La noticia fue publicada originalmente por Perfil.",
+        "Enlace de referencia en Google News: https://news.google.com/rss/articles/CBMi6gFBVV95cUxOQlRVSFRFU0s4N2U5dkZRWWlLY2hZbG5aclpHWDg1ZEpTMUxLZnpaVGZUeWFYalcwNnc1eGRScDhYSkdqVWZzb2J2TzFoWWZ3bmFxeHRobjUxQXlVa1pZOUtWV0ZWNnlsU2xuNF9BaFNCLWp2Y2xfazF0dDd0TENZUnNBMEdJZVY4MGhGX1NnTkc1U19xWE9KdHgxRTBiTk04UFU5S3VFbndEdWJ2S25HUHFBeDkzQWtCMkFIRzQ4UXJ2ZnMza0ppR0oxbzgwdHp0V2pvM3R1MkZiUVY0T0EzTGptV25zM1JKTVE?oc=5"
+      ],
+      "etiquetas": [
+        "Tecnología e IA",
+        "Argentina",
+        "Google News",
+        "Perfil"
+      ]
+    },
+    {
+      "slug": "lanzamiento-salta-ia-portal-noticias-inteligencia-artificial",
+      "titulo": "Nace Salta IA: el nuevo portal digital que combina periodismo local con inteligencia artificial",
+      "bajada": "Con foco en la actualidad de la capital y el interior salteño, el medio incorpora resúmenes clave en tres puntos y herramientas de seguimiento en tiempo real.",
+      "categoria": "Tecnología e IA",
+      "autor": "Redacción Salta IA",
+      "fecha": "2026-12-10T18:30:00-03:00",
+      "tiempoLectura": "3 min",
+      "destacada": true,
+      "imagen": "assets/img/tecnologia-ia.jpg",
+      "epigrafe": "Salta IA propone una lectura más ágil, clara y verificada para lectores de toda la provincia.",
+      "resumenIA": [
+        "Salta IA inicia sus publicaciones con cobertura diaria de política, economía, sociedad, deportes y tecnología en la provincia.",
+        "Cada nota incluye un bloque de Resumen IA con las tres claves principales para informarse en menos de un minuto.",
+        "La plataforma funciona con arquitectura abierta y publicación instantánea vía GitHub Pages."
+      ],
+      "contenido": [
+        "El ecosistema informativo del norte argentino suma una nueva propuesta pensada para el ritmo actual de lectura. Salta IA debuta como un portal digital diseñado desde cero para ofrecer noticias claras, rápidas y con contexto local.",
+        "A diferencia de los sitios sobrecargados de anuncios invasivos, la plataforma prioriza la velocidad de carga en teléfonos móviles, la lectura limpia en modo claro u oscuro y la síntesis editorial mediante inteligencia artificial.",
+        {
+          "tipo": "subtitulo",
+          "texto": "Periodismo cercano con herramientas modernas"
+        },
+        "Cada artículo publicado incorpora un resumen estructurado en tres puntos clave, pensado para quienes necesitan entender lo esencial de una medida económica, un debate legislativo o un servicio urbano antes de profundizar en el desarrollo completo.",
+        {
+          "tipo": "cita",
+          "texto": "La tecnología no reemplaza al periodismo local: lo potencia para que la información llegue más rápido, mejor organizada y verificada a cada vecino de Salta."
+        },
+        "En las próximas semanas se sumarán nuevas secciones interactivas, seguimiento de temas clave de la agenda salteña y envíos diarios para lectores suscriptos."
+      ],
+      "etiquetas": [
+        "Salta",
+        "Inteligencia Artificial",
+        "Medios Digitales",
+        "NOA"
+      ]
+    },
+    {
+      "slug": "plan-obras-viales-corredor-metropolitano-salta",
+      "titulo": "Avanza el plan de repavimentación y semaforización inteligente en accesos a Salta Capital",
+      "bajada": "El esquema incluye sincronización adaptativa de semáforos en horarios pico y mejoras en corredores de transporte público del área metropolitana.",
+      "categoria": "Salta",
+      "autor": "Equipo Locales",
+      "fecha": "2026-12-10T16:15:00-03:00",
+      "tiempoLectura": "4 min",
+      "destacada": false,
+      "imagen": "assets/img/salta-capital.jpg",
+      "epigrafe": "Los trabajos apuntan a agilizar el tránsito en los ingresos sur y norte de la ciudad.",
+      "resumenIA": [
+        "Se intervienen tramos prioritarios de acceso a la capital con repavimentación nocturna para reducir demoras.",
+        "Los nuevos controladores semafóricos ajustan los tiempos de onda verde según el flujo vehicular real.",
+        "Se prevén desvíos señalizados y actualizaciones diarias del estado del tránsito."
+      ],
+      "contenido": [
+        "Las cuadrillas municipales y provinciales intensificaron esta semana las tareas de recuperación de calzada y modernización semafórica en los principales accesos a la ciudad de Salta.",
+        "Según el cronograma oficial, los trabajos más pesados se ejecutan en franjas nocturnas para evitar congestionamientos durante la mañana y el mediodía, cuando se concentra el mayor movimiento laboral y escolar.",
+        {
+          "tipo": "subtitulo",
+          "texto": "Onda verde adaptativa en horas pico"
+        },
+        "Uno de los ejes técnicos del programa es la incorporación de sensores de conteo vehicular que permiten ajustar automáticamente la duración de los semáforos en avenidas críticas, reduciendo tiempos de espera y emisiones.",
+        "Las autoridades recomendaron a los conductores circular con precaución en los sectores señalizados y consultar los reportes de tránsito actualizados."
+      ],
+      "etiquetas": [
+        "Salta Capital",
+        "Tránsito",
+        "Obras Públicas",
+        "Movilidad"
+      ]
+    },
+    {
+      "slug": "la-recuperacion-economica-de-argentina-con-el-gobierno-de-milei-es-r",
+      "titulo": "¿La recuperación económica de Argentina con el gobierno de Milei es real?",
+      "bajada": "Actualidad de Economía relevada desde The New York Times para lectores de Salta y el Norte Argentino.",
+      "categoria": "Economía",
+      "autor": "Redacción Salta IA · vía The New York Times",
+      "fecha": "2026-12-10T17:38:14.000Z",
+      "tiempoLectura": "2 min",
+      "destacada": false,
+      "imagen": "assets/img/economia-salta.jpg",
+      "epigrafe": "Fuente original: The New York Times (Google News Argentina).",
+      "resumenIA": [
+        "Tema central en Economía: ¿La recuperación económica de Argentina con el gobierno de Milei es real?.",
+        "Información relevada en tiempo real desde The New York Times vía Google News Argentina.",
+        "Seguimiento editorial actualizado para la audiencia de Salta IA."
+      ],
+      "contenido": [
+        "Actualidad de Economía relevada desde The New York Times para lectores de Salta y el Norte Argentino.",
+        {
+          "tipo": "subtitulo",
+          "texto": "Contexto y seguimiento"
+        },
+        "Esta cobertura forma parte del monitoreo automatizado de Google News Argentina integrado en Salta IA. La noticia fue publicada originalmente por The New York Times.",
+        "Enlace de referencia en Google News: https://news.google.com/rss/articles/CBMilAFBVV95cUxOTjRPa1lYWVhycDNGTkIxYjU4WEFyWkZGd2xnMlZtWGhUc050VTJPWUJENlVKem1YRWkzMHZvLVVieldPaDQxYkdLb1dFT3hkMHE0YjJzY2RPWWw5d1ZZeThmbjhTenNoS1k5M1ZmUTdzSS1KSGlnVVV3ZldYdTRhTzZQLTZNMVQ1RENTVnc4TnpoSUdF?oc=5"
+      ],
+      "etiquetas": [
+        "Economía",
+        "Argentina",
+        "Google News",
+        "The New York Times"
+      ]
+    },
+    {
+      "slug": "economia-regional-litio-turismo-exportaciones-salta",
+      "titulo": "Economía salteña: exportaciones mineras y turismo impulsan la actividad en el cierre del año",
+      "bajada": "Informes sectoriales destacan el crecimiento de proveedores locales y una proyección positiva de ocupación hotelera para la temporada de verano.",
+      "categoria": "Economía",
+      "autor": "Área Económica",
+      "fecha": "2026-12-10T14:00:00-03:00",
+      "tiempoLectura": "4 min",
+      "destacada": false,
+      "imagen": "assets/img/economia-salta.jpg",
+      "epigrafe": "Minería sustentable, logística y turismo consolidan los pilares productivos de la provincia.",
+      "resumenIA": [
+        "Las exportaciones vinculadas a la cadena minera y agroindustrial muestran un saldo favorable en el último trimestre.",
+        "Crece la participación de pymes salteñas en servicios de ingeniería, logística y tecnología aplicada.",
+        "El sector turístico anticipa reservas firmes en Capital, Cafayate y los Valles Calchaquíes."
+      ],
+      "contenido": [
+        "La economía de Salta cierra el año con dos motores claramente definidos: el sostenido dinamismo de la cadena de valor minera en la Puna y una agenda turística que mantiene altos niveles de consulta para las próximas vacaciones.",
+        "Cámaras empresariales remarcan que el desafío central para el próximo año será consolidar infraestructura energética y ferroviaria que permita bajar costos logísticos para las exportaciones del NOA.",
+        {
+          "tipo": "subtitulo",
+          "texto": "Impacto en pymes y empleo calificado"
+        },
+        "Empresas locales de software, mantenimiento industrial y servicios ambientales reportaron un incremento sostenido en la demanda de perfiles técnicos formados en universidades e institutos terciarios de la provincia.",
+        "En paralelo, el turismo gastronómico y vitivinícola en los Valles Calchaquíes continúa posicionando a Salta entre los destinos más elegidos del país."
+      ],
+      "etiquetas": [
+        "Economía",
+        "Litio",
+        "Turismo",
+        "Pymes",
+        "Exportaciones"
+      ]
+    },
+    {
+      "slug": "tres-anos-de-milei-en-argentina-nueve-claves-de-un-ajuste-economico-",
+      "titulo": "Tres años de Milei en Argentina: nueve claves de un ajuste económico que amenaza su reelección",
+      "bajada": "Actualidad de Economía relevada desde RTVE.es para lectores de Salta y el Norte Argentino.",
+      "categoria": "Economía",
+      "autor": "Redacción Salta IA · vía RTVE.es",
+      "fecha": "2026-12-10T14:49:35.000Z",
+      "tiempoLectura": "2 min",
+      "destacada": false,
+      "imagen": "assets/img/economia-salta.jpg",
+      "epigrafe": "Fuente original: RTVE.es (Google News Argentina).",
+      "resumenIA": [
+        "Tema central en Economía: Tres años de Milei en Argentina: nueve claves de un ajuste económico que amenaza su reelección.",
+        "Información relevada en tiempo real desde RTVE.es vía Google News Argentina.",
+        "Seguimiento editorial actualizado para la audiencia de Salta IA."
+      ],
+      "contenido": [
+        "Actualidad de Economía relevada desde RTVE.es para lectores de Salta y el Norte Argentino.",
+        {
+          "tipo": "subtitulo",
+          "texto": "Contexto y seguimiento"
+        },
+        "Esta cobertura forma parte del monitoreo automatizado de Google News Argentina integrado en Salta IA. La noticia fue publicada originalmente por RTVE.es.",
+        "Enlace de referencia en Google News: https://news.google.com/rss/articles/CBMipAFBVV95cUxPRE9xYlAxX0RVSkJJSnVZUzVhY0FmTlRRZUwydURVS3ptb1VDeGtkRXBGLWQ2dTdQQ0YtRVdnQUp2YXNRU0xyMWZEdS1leERmdVZYOHZEci1ZclpwV0FHZ3VGZjF1TzVteklKai1kWjNLSXFNOEVlOWtXVmpSd1VUcUZHODN0djRmWkVQVG5EcUFQUWJBdVloT3Z3X3VKZXdsTVd3Sw?oc=5"
+      ],
+      "etiquetas": [
+        "Economía",
+        "Argentina",
+        "Google News",
+        "RTVE.es"
+      ]
+    },
+    {
+      "slug": "salta-celebrara-el-dia-nacional-del-tango-con-musica-poesia-y-danza",
+      "titulo": "Salta celebrará el Día Nacional del Tango con música, poesía y danza",
+      "bajada": "Actualidad de Salta relevada desde Culturasalta.gov.ar. para lectores de Salta y el Norte Argentino.",
+      "categoria": "Salta",
+      "autor": "Redacción Salta IA · vía Culturasalta.gov.ar.",
+      "fecha": "2026-12-10T14:45:43.000Z",
+      "tiempoLectura": "2 min",
+      "destacada": true,
+      "imagen": "assets/img/cultura-salta.jpg",
+      "epigrafe": "Fuente original: Culturasalta.gov.ar. (Google News Argentina).",
+      "resumenIA": [
+        "Tema central en Salta: Salta celebrará el Día Nacional del Tango con música, poesía y danza.",
+        "Información relevada en tiempo real desde Culturasalta.gov.ar. vía Google News Argentina.",
+        "Seguimiento editorial actualizado para la audiencia de Salta IA."
+      ],
+      "contenido": [
+        "Actualidad de Salta relevada desde Culturasalta.gov.ar. para lectores de Salta y el Norte Argentino.",
+        {
+          "tipo": "subtitulo",
+          "texto": "Contexto y seguimiento"
+        },
+        "Esta cobertura forma parte del monitoreo automatizado de Google News Argentina integrado en Salta IA. La noticia fue publicada originalmente por Culturasalta.gov.ar..",
+        "Enlace de referencia en Google News: https://news.google.com/rss/articles/CBMinAFBVV95cUxNY01Sclk0ZUZUREtaYXpmbXJkajVlV0N2cENlb1NRdEdGUEZDN0FTcFJRQmRPOVNscDU3TU5KU0I2Q2dYTTdxdVplMllRLWZ3dlladmgtOEhqSFBod3IzNnFFT0ZOSDFvYXlnMXhOVWx1MHM1OFN5VHBfREo1cWVwWEc2TjN3VzRodUw5SUNDV2tadm1xZ3hfdHZ4ZkY?oc=5"
+      ],
+      "etiquetas": [
+        "Salta",
+        "Argentina",
+        "Google News",
+        "Culturasalta.gov.ar."
+      ]
+    },
+    {
+      "slug": "agenda-legislativa-presupuesto-modernizacion-estado",
+      "titulo": "Agenda legislativa: debaten iniciativas de transparencia digital y presupuesto para el próximo ejercicio",
+      "bajada": "Los bloques provinciales analizan partidas destinadas a salud, educación e infraestructura, junto a un proyecto para digitalizar trámites públicos.",
+      "categoria": "Política",
+      "autor": "Redacción Política",
+      "fecha": "2026-12-10T11:45:00-03:00",
+      "tiempoLectura": "3 min",
+      "destacada": false,
+      "imagen": "assets/img/politica-argentina.jpg",
+      "epigrafe": "El debate en comisiones reúne a representantes de los distintos departamentos de la provincia.",
+      "resumenIA": [
+        "Las comisiones parlamentarias revisan la distribución de fondos para obras en municipios del interior.",
+        "Un capítulo específico impulsa expedientes 100% digitales y tableros abiertos de seguimiento presupuestario.",
+        "Se esperan definiciones clave antes del cierre del período de sesiones."
+      ],
+      "contenido": [
+        "La Legislatura salteña transita semanas de intensa negociación política con eje en el presupuesto provincial y en un paquete de leyes orientadas a modernizar la gestión administrativa.",
+        "Legisladores de distintos departamentos pusieron énfasis en garantizar recursos previsibles para obras hídricas, equipamiento hospitalario y mantenimiento escolar en el interior.",
+        {
+          "tipo": "subtitulo",
+          "texto": "Datos abiertos y trazabilidad"
+        },
+        "Entre los puntos que cosechan mayor consenso figura la creación de portales de datos abiertos en formato reutilizable, que permitan a ciudadanos y periodistas auditar licitaciones y ejecución de partidas en tiempo real."
+      ],
+      "etiquetas": [
+        "Política",
+        "Legislatura",
+        "Presupuesto",
+        "Transparencia"
+      ]
+    },
+    {
+      "slug": "el-empleo-en-la-era-de-la-inteligencia-artificial-que-trabajadores-p",
+      "titulo": "El empleo en la era de la inteligencia artificial: qué trabajadores podrían sobrar y cuáles faltarán en la Argentina en diez años",
+      "bajada": "Actualidad de Tecnología e IA relevada desde Infobae para lectores de Salta y el Norte Argentino.",
+      "categoria": "Tecnología e IA",
+      "autor": "Redacción Salta IA · vía Infobae",
+      "fecha": "2026-12-10T13:38:57.000Z",
+      "tiempoLectura": "2 min",
+      "destacada": false,
+      "imagen": "assets/img/tecnologia-ia.jpg",
+      "epigrafe": "Fuente original: Infobae (Google News Argentina).",
+      "resumenIA": [
+        "Tema central en Tecnología e IA: El empleo en la era de la inteligencia artificial: qué trabajadores podrían sobrar y cuáles faltarán en la Argentina en diez años.",
+        "Información relevada en tiempo real desde Infobae vía Google News Argentina.",
+        "Seguimiento editorial actualizado para la audiencia de Salta IA."
+      ],
+      "contenido": [
+        "Actualidad de Tecnología e IA relevada desde Infobae para lectores de Salta y el Norte Argentino.",
+        {
+          "tipo": "subtitulo",
+          "texto": "Contexto y seguimiento"
+        },
+        "Esta cobertura forma parte del monitoreo automatizado de Google News Argentina integrado en Salta IA. La noticia fue publicada originalmente por Infobae.",
+        "Enlace de referencia en Google News: https://news.google.com/rss/articles/CBMigwJBVV95cUxOQnZ4SldWN3R2amVTZE42a1hSUDJKclhQQV9ZMUlDV05JSDhQZnJMZ2xlb1B5RjAtY2s2emwzRThSbnZWYTROYW9CNkJvcWk0TlA3bEJLUW02NFh0eGZLSG00aHRNNS1YSmZ3M2pEU3hmWkpLOTFVZ3ZTNjRvbUZLVWdTQURBcjZnem1DSW9ZS0ZUczRZSmExY1UyMy0zLUFILTA3dXN5OVlnQ1FSaTJrVWtqYVNkSk1oWWFyNmp4Z3QtNHRoSEhTTlpUeFlyY3owNURVT3AwZmNPZmZzQkY5LVdDeEE0N1E3MkZ3X1QxMHRNWTlWQTY2QkFBVGhkNWZ0WkJz0gGeAkFVX3lxTE91LTZEMDZjVkFoQUpjZmFRc0Y3blk3eExtblZSZ1NGSzdxWWM5a25UaTMzZHZ6b3NDcThYM1ZNa2pwTjhhUXZLUmJKV2FrSHhyX3dySXB5MV9sSjB2V3hxMGxRcmFacW9GQ2RyU0luYkl0eUUxRW52OVNWTE9ybWRmQ3lVZjJqMFJVR2d2dURzVWh6X3RYbXlubmR4MkFTazdQMFdUN01NbkZfTkYtNjAyRC1TV2JUbTlfU0JxcS1oU1I2ZGNwcGZEdlBoVHNEZ2pSaGtsdXpYYzBVamQyYjFjeExxN2xYaTRLLUFBeU5xMHZpUkF4WW82M2g2MGVuT052UmEwaFQzZmQ0cld3a2UwOWw1N3RSdHVHTjJ0bUE?oc=5"
+      ],
+      "etiquetas": [
+        "Tecnología e IA",
+        "Argentina",
+        "Google News",
+        "Infobae"
+      ]
+    },
+    {
+      "slug": "universidades-salta-talleres-gratuitos-ia-docentes-estudiantes",
+      "titulo": "Universidades y centros educativos de Salta lanzan talleres gratuitos de Inteligencia Artificial aplicada",
+      "bajada": "Las capacitaciones están orientadas a docentes, estudiantes y emprendedores que buscan incorporar herramientas de IA de forma práctica y ética.",
+      "categoria": "Sociedad",
+      "autor": "Redacción Sociedad",
+      "fecha": "2026-12-10T09:30:00-03:00",
+      "tiempoLectura": "3 min",
+      "destacada": false,
+      "imagen": "assets/img/tecnologia-ia.jpg",
+      "epigrafe": "Las jornadas combinan modalidad presencial en Capital y transmisión en vivo para el interior.",
+      "resumenIA": [
+        "El ciclo gratuito aborda automatización de tareas, análisis de datos y uso responsable de IA en el aula.",
+        "Habrá cupos presenciales y acceso virtual libre para localidades del interior provincial.",
+        "Las inscripciones permanecen abiertas durante toda la semana."
+      ],
+      "contenido": [
+        "Con el objetivo de achicar la brecha tecnológica y preparar a nuevas generaciones, instituciones educativas de Salta pusieron en marcha un ciclo de talleres abiertos sobre inteligencia artificial aplicada.",
+        "El programa incluye módulos prácticos sobre diseño de materiales didácticos, verificación de información digital y herramientas de productividad para pequeños comercios y emprendimientos.",
+        {
+          "tipo": "cita",
+          "texto": "Entender cómo funciona la inteligencia artificial es hoy una habilidad básica de ciudadanía digital."
+        },
+        "Los organizadores destacaron que todas las clases quedarán grabadas para facilitar el acceso desde cualquier punto de la provincia."
+      ],
+      "etiquetas": [
+        "Educación",
+        "Sociedad",
+        "Capacitación",
+        "IA"
+      ]
+    },
+    {
+      "slug": "deportes-salta-calendario-torneos-verano-futbol-basquet",
+      "titulo": "Deportes en Salta: se define el calendario de verano con clásicos de fútbol y torneos regionales",
+      "bajada": "Los clubes capitalinos y del interior ajustan planteles y pretemporadas de cara a un arranque de año cargado de competencia oficial.",
+      "categoria": "Deportes",
+      "autor": "Redacción Deportes",
+      "fecha": "2026-12-09T20:10:00-03:00",
+      "tiempoLectura": "3 min",
+      "destacada": false,
+      "imagen": "assets/img/deportes-salta.jpg",
+      "epigrafe": "El Estadio Padre Ernesto Martearena volverá a ser escenario central de los encuentros estivales.",
+      "resumenIA": [
+        "Los clubes salteños ultiman detalles de sus pretemporadas y refuerzos para la próxima temporada.",
+        "El calendario de verano incluirá amistosos con público de ambas parcialidades y certámenes juveniles.",
+        "También se confirmaron fechas para el básquet y el vóley regional del NOA."
+      ],
+      "contenido": [
+        "El deporte salteño comienza a delinear su hoja de ruta para los primeros meses del año, con el fútbol como gran convocante y una fuerte agenda de disciplinas federadas en toda la provincia.",
+        "Los cuerpos técnicos aprovechan estas semanas para evaluar juveniles y cerrar incorporaciones estratégicas que permitan afrontar el exigente calendario nacional.",
+        "Desde las ligas regionales remarcaron la importancia de sostener el acompañamiento familiar en las tribunas y potenciar el semillero deportivo en barrios y municipios."
+      ],
+      "etiquetas": [
+        "Deportes",
+        "Fútbol Salteño",
+        "Martearena",
+        "NOA"
+      ]
+    },
+    {
+      "slug": "turismo-cafayate-valles-calchaquies-temporada-verano",
+      "titulo": "Cafayate y los Valles Calchaquíes superan el 80% de reservas para el inicio del verano",
+      "bajada": "Bodegas, hoteles boutique y circuitos culturales suman experiencias interactivas y guías digitales para visitantes nacionales y extranjeros.",
+      "categoria": "Salta",
+      "autor": "Equipo Turismo",
+      "fecha": "2026-12-09T17:20:00-03:00",
+      "tiempoLectura": "3 min",
+      "destacada": true,
+      "imagen": "assets/img/salta-capital.jpg",
+      "epigrafe": "Los Valles Calchaquíes lideran las búsquedas turísticas del Norte Argentino.",
+      "resumenIA": [
+        "Las reservas hoteleras para la primera quincena superan el 80% en Cafayate, Cachi y Molinos.",
+        "El enoturismo y la gastronomía regional encabezan las preferencias de los viajeros.",
+        "Municipios locales lanzaron mapas digitales interactivos con rutas y agenda cultural."
+      ],
+      "contenido": [
+        "Los principales destinos de los Valles Calchaquíes palpitan una temporada estival con niveles de ocupación que superan las proyecciones iniciales del sector hotelero.",
+        "Operadores turísticos destacan un fuerte crecimiento del turismo de escapadas cortas y del visitante interesado en experiencias gastronómicas y rutas del vino de altura.",
+        "Además, prestadores locales incorporaron asistentes digitales y códigos QR en circuitos históricos para ofrecer información en múltiples idiomas."
+      ],
+      "etiquetas": [
+        "Turismo",
+        "Cafayate",
+        "Valles Calchaquíes",
+        "Salta"
+      ]
+    },
+    {
+      "slug": "startups-saltenas-inteligencia-artificial-agro-energia",
+      "titulo": "Startups salteñas desarrollan soluciones de IA para optimizar el riego agrícola y la energía solar",
+      "bajada": "Equipos de jóvenes ingenieros y programadores locales exportan software de monitoreo satelital desde la capital provincial.",
+      "categoria": "Tecnología e IA",
+      "autor": "Redacción Tech",
+      "fecha": "2026-12-09T14:40:00-03:00",
+      "tiempoLectura": "4 min",
+      "destacada": true,
+      "imagen": "assets/img/tecnologia-ia.jpg",
+      "epigrafe": "El polo tecnológico del NOA gana protagonismo con proyectos de alto impacto ambiental.",
+      "resumenIA": [
+        "Modelos predictivos locales permiten ahorrar hasta un 25% de agua en cultivos del Valle de Lerma.",
+        "Sensores conectados monitorean paneles solares en zonas de alta radiación de la Puna.",
+        "El ecosistema tech salteño suma nuevas rondas de mentoría e inversión privada."
+      ],
+      "contenido": [
+        "Un grupo de emprendimientos tecnológicos nacidos en Salta está aplicando visión por computadora y aprendizaje automático para resolver desafíos concretos del agro y las energías renovables.",
+        "Mediante imágenes satelitales y estaciones meteorológicas de bajo costo, las plataformas anticipan estrés hídrico en fincas y ajustan automáticamente los ciclos de riego.",
+        "Referentes del sector remarcan que el talento formado en la provincia ya compite de igual a igual en mercados regionales."
+      ],
+      "etiquetas": [
+        "Startups",
+        "IA",
+        "AgroTech",
+        "Energía Solar",
+        "Salta"
+      ]
+    },
+    {
+      "slug": "agenda-cultural-salta-museos-festivales-diciembre",
+      "titulo": "Agenda cultural en Salta: música en vivo, muestras nocturnas en museos y ferias de diseño",
+      "bajada": "El casco histórico y los espacios culturales provinciales ofrecen propuestas gratuitas para toda la familia durante el fin de semana.",
+      "categoria": "Sociedad",
+      "autor": "Redacción Cultura",
+      "fecha": "2026-12-08T19:00:00-03:00",
+      "tiempoLectura": "3 min",
+      "destacada": false,
+      "imagen": "assets/img/cultura-salta.jpg",
+      "epigrafe": "Museos y centros culturales extienden su horario con actividades abiertas al público.",
+      "resumenIA": [
+        "Más de quince espacios culturales participan con entrada libre y recorridos guiados.",
+        "Habrá peñas, conciertos acústicos y ferias de emprendedores y artesanos salteños.",
+        "El transporte público reforzará frecuencias en el centro durante la noche."
+      ],
+      "contenido": [
+        "Salta vive un fin de semana a puro encuentro cultural con una grilla diversa que combina tradición folclórica, arte contemporáneo y diseño independiente.",
+        "Los museos del casco céntrico abrirán sus puertas en horario extendido con proyecciones audiovisuales, visitas temáticas y música en vivo en patios coloniales.",
+        "La programación completa puede consultarse por barrio y franja horaria desde el portal."
+      ],
+      "etiquetas": [
+        "Cultura",
+        "Salta",
+        "Museos",
+        "Agenda"
+      ]
+    },
+    {
+      "slug": "noticia-salta-sera-sede-de-la-primera-competencia-hike-fly-de-argent",
+      "titulo": "Noticia: Salta será sede de la primera competencia Hike & Fly de Argentina",
+      "bajada": "Actualidad de Deportes relevada desde Gobierno de la Provincia de Salta, Argentina para lectores de Salta y el Norte Argentino.",
+      "categoria": "Deportes",
+      "autor": "Redacción Salta IA · vía Gobierno de la Provincia de Salta, Argentina",
+      "fecha": "2026-12-07T08:00:00.000Z",
+      "tiempoLectura": "2 min",
+      "destacada": false,
+      "imagen": "assets/img/deportes-salta.jpg",
+      "epigrafe": "Fuente original: Gobierno de la Provincia de Salta, Argentina (Google News Argentina).",
+      "resumenIA": [
+        "Tema central en Deportes: Noticia: Salta será sede de la primera competencia Hike & Fly de Argentina.",
+        "Información relevada en tiempo real desde Gobierno de la Provincia de Salta, Argentina vía Google News Argentina.",
+        "Seguimiento editorial actualizado para la audiencia de Salta IA."
+      ],
+      "contenido": [
+        "Actualidad de Deportes relevada desde Gobierno de la Provincia de Salta, Argentina para lectores de Salta y el Norte Argentino.",
+        {
+          "tipo": "subtitulo",
+          "texto": "Contexto y seguimiento"
+        },
+        "Esta cobertura forma parte del monitoreo automatizado de Google News Argentina integrado en Salta IA. La noticia fue publicada originalmente por Gobierno de la Provincia de Salta, Argentina.",
+        "Enlace de referencia en Google News: https://news.google.com/rss/articles/CBMisAFBVV95cUxNSjVvbjVVbk02d2RDWjZTMVZjNXZ1LVBzMjcwU21XM1FEN2FhVjg2R0JQcmM5eTRQb0d2WjlCOGgzaFpfaE41X013TWRXN3plbWYtYXhlUktWY01sMm9TNDdOR2FhMGNOb3N4aW9YcWphVkhEb0UwUGozOHlRaU5VQkVMS1N1czA1U0dGZThZNDlldW9PbS1sRGRrTGxoSGIwZlMwSGhNaHV2NUtNS1gxYg?oc=5"
+      ],
+      "etiquetas": [
+        "Deportes",
+        "Argentina",
+        "Google News",
+        "Gobierno de la Provincia de Salta, Argentina"
+      ]
+    },
+    {
+      "slug": "la-seleccion-sub18-debuto-en-el-mundialito-america-2026-de-salta-con",
+      "titulo": "La Selección Sub18 debutó en el Mundialito América 2026 de Salta con una victoria sobre el Club Mitre",
+      "bajada": "Actualidad de Salta relevada desde AFA para lectores de Salta y el Norte Argentino.",
+      "categoria": "Salta",
+      "autor": "Redacción Salta IA · vía AFA",
+      "fecha": "2026-12-06T04:53:27.000Z",
+      "tiempoLectura": "2 min",
+      "destacada": true,
+      "imagen": "assets/img/deportes-salta.jpg",
+      "epigrafe": "Fuente original: AFA (Google News Argentina).",
+      "resumenIA": [
+        "Tema central en Salta: La Selección Sub18 debutó en el Mundialito América 2026 de Salta con una victoria sobre el Club Mitre.",
+        "Información relevada en tiempo real desde AFA vía Google News Argentina.",
+        "Seguimiento editorial actualizado para la audiencia de Salta IA."
+      ],
+      "contenido": [
+        "Actualidad de Salta relevada desde AFA para lectores de Salta y el Norte Argentino.",
+        {
+          "tipo": "subtitulo",
+          "texto": "Contexto y seguimiento"
+        },
+        "Esta cobertura forma parte del monitoreo automatizado de Google News Argentina integrado en Salta IA. La noticia fue publicada originalmente por AFA.",
+        "Enlace de referencia en Google News: https://news.google.com/rss/articles/CBMizgFBVV95cUxNSzNPUHd2TTNobW5xUjdEVGJXMUY4TEllRm1abUN5c0FIX0VxVjBGNVhGdWVpLVp5ZWJNdEV5Q2wzcHpxS21RU2ljQ0loTHJ0bno1dmxQcERmMFlRYlMweDdsMERqN2NZUk9aZmVEODB0RlhURXB4TlgzX0ZKYXdEZFBDbUV4ZzVBMDVxYW9yLTNaaVhrRElxZ3RuakV3RTBXOGE5UWxSSTJYMk0xQlptRF93TkhxcUV5NkF2UHVmdHlHRGFqbXpEdTMweUs5QQ?oc=5"
+      ],
+      "etiquetas": [
+        "Salta",
+        "Argentina",
+        "Google News",
+        "AFA"
+      ]
+    }
+  ]
+}

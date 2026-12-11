@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 92" width="260" height="92">
+  <g fill="#FFFFFF">
+    <path d="M58 14 H31 C20 14 14 20 14 30 C14 39 19.5 44.5 29.5 46.5 L44 49.4 C48.5 50.3 50.5 52 50.5 55.5 C50.5 59.5 47 61.5 41 61.5 H14 V74 H42 C55 74 63.5 67 63.5 55.5 C63.5 46 58 40 47 37.8 L33.5 35.1 C29.2 34.3 27.5 32.5 27.5 29.5 C27.5 26.5 30 25 35 25 H58 Z"/>
+    <rect x="72" y="14" width="13.5" height="60" rx="2"/>
+    <polygon points="109,14 91,74 105.5,74 115,39.5 124.5,74 139,74 121,14"/>
+    <circle cx="115" cy="65" r="5.5"/>
+  </g>
+  <text x="152" y="45" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.8">Salta<tspan fill="#FF3B30">.</tspan></text>
+  <text x="153" y="69" fill="#D4D4D8" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="3.5">MEDIA · IA</text>
+</svg>

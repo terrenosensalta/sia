@@ -1,0 +1,33 @@
+{
+  "slug": "plan-obras-viales-corredor-metropolitano-salta",
+  "titulo": "Avanza el plan de repavimentación y semaforización inteligente en accesos a Salta Capital",
+  "bajada": "El esquema incluye sincronización adaptativa de semáforos en horarios pico y mejoras en corredores de transporte público del área metropolitana.",
+  "categoria": "Salta",
+  "autor": "Equipo Locales",
+  "fecha": "2026-12-10T16:15:00-03:00",
+  "tiempoLectura": "4 min",
+  "destacada": false,
+  "imagen": "assets/img/salta-capital.jpg",
+  "epigrafe": "Los trabajos apuntan a agilizar el tránsito en los ingresos sur y norte de la ciudad.",
+  "resumenIA": [
+    "Se intervienen tramos prioritarios de acceso a la capital con repavimentación nocturna para reducir demoras.",
+    "Los nuevos controladores semafóricos ajustan los tiempos de onda verde según el flujo vehicular real.",
+    "Se prevén desvíos señalizados y actualizaciones diarias del estado del tránsito."
+  ],
+  "contenido": [
+    "Las cuadrillas municipales y provinciales intensificaron esta semana las tareas de recuperación de calzada y modernización semafórica en los principales accesos a la ciudad de Salta.",
+    "Según el cronograma oficial, los trabajos más pesados se ejecutan en franjas nocturnas para evitar congestionamientos durante la mañana y el mediodía, cuando se concentra el mayor movimiento laboral y escolar.",
+    {
+      "tipo": "subtitulo",
+      "texto": "Onda verde adaptativa en horas pico"
+    },
+    "Uno de los ejes técnicos del programa es la incorporación de sensores de conteo vehicular que permiten ajustar automáticamente la duración de los semáforos en avenidas críticas, reduciendo tiempos de espera y emisiones.",
+    "Las autoridades recomendaron a los conductores circular con precaución en los sectores señalizados y consultar los reportes de tránsito actualizados."
+  ],
+  "etiquetas": [
+    "Salta Capital",
+    "Tránsito",
+    "Obras Públicas",
+    "Movilidad"
+  ]
+}

@@ -1,0 +1,423 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { articleHref, formatFecha, sortNoticias, withBase } from "../lib/noticias";
+
+const entries = await getCollection("noticias");
+const allNews = sortNoticias(entries);
+
+const featured = allNews.filter((n) => n.destacada);
+const heroSlides = featured.length >= 3 ? featured.slice(0, 3) : allNews.slice(0, 3);
+const tallCard = allNews[1] ?? allNews[0];
+const redCard = allNews[2] ?? allNews[0];
+const whiteCard = allNews[3] ?? allNews[0];
+const recentList = allNews.slice(0, 4);
+const stripPicks = allNews.slice(4, 7).length === 3 ? allNews.slice(4, 7) : allNews.slice(0, 3);
+const topPopular = allNews.slice(0, 3);
+const popCounts = ["2.4k", "1.8k", "1.2k"];
+
+const weatherSalta = [
+  { cond: "Soleado", icon: "☀", c: 27, label: "HOY" },
+  { cond: "Parcial", icon: "⛅", c: 25, label: "MAÑANA" },
+  { cond: "Lluvia", icon: "🌧", c: 21, label: "SÁBADO" },
+  { cond: "Despejado", icon: "☀", c: 28, label: "DOMINGO" },
+];
+---
+
+<BaseLayout title="Salta IA — Noticias Reales. Impacto Real.">
+  <Header isHome={true} />
+
+  <main class="container main-wrap">
+    <!-- Active filter banner -->
+    <div class="filter-banner" id="filter-banner" hidden>
+      <span id="filter-banner-text"></span>
+      <button class="btn-reset-filter" id="reset-filter-btn" type="button">Volver a Portada ×</button>
+    </div>
+
+    <!-- 1. Full-Width Centered Hero Carousel -->
+    <section id="hero-slider" class="hero-slider" aria-label="Noticia principal">
+      {heroSlides.map((slide, idx) => (
+        <div
+          class="hero-slide"
+          data-slide-panel={idx}
+          style={idx === 0 ? "display:flex;" : "display:none;"}
+        >
+          <img class="bg-img" src={withBase(slide.imagen)} alt={slide.titulo} loading={idx === 0 ? "eager" : "lazy"} />
+          <a class="hero-center-content" href={articleHref(slide.slug)}>
+            <span class="pill-badge">{slide.categoria}</span>
+            <h1>{slide.titulo}</h1>
+            <p>{slide.bajada}</p>
+            <div class="hero-meta-bar">
+              <span>✦ Resumen IA</span>
+              <span>·</span>
+              <span>Por {slide.autor}</span>
+              <span>·</span>
+              <span>{formatFecha(slide.fecha)}</span>
+              <span>·</span>
+              <span>{slide.tiempoLectura}</span>
+            </div>
+          </a>
+        </div>
+      ))}
+
+      <button class="slider-arrow slider-prev" id="hero-prev" type="button" aria-label="Anterior">←</button>
+      <button class="slider-arrow slider-next" id="hero-next" type="button" aria-label="Siguiente">→</button>
+
+      <div class="slider-dots">
+        {heroSlides.map((_, idx) => (
+          <button
+            class:list={["slider-dot", { active: idx === 0 }]}
+            data-slide-dot={idx}
+            type="button"
+            aria-label={`Slide ${idx + 1}`}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- 2. 3-Column Asymmetric Editorial Bento -->
+    {tallCard && redCard && whiteCard && (
+      <section id="editorial-bento" class="editorial-bento" aria-label="Destacadas y últimas">
+        <a class="tall-feature" href={articleHref(tallCard.slug)}>
+          <img src={withBase(tallCard.imagen)} alt={tallCard.titulo} loading="lazy" />
+          <span class="pill-badge tall-feature-top-badge">{tallCard.categoria}</span>
+          <div class="tall-feature-body">
+            <h2>{tallCard.titulo}</h2>
+            <p>{tallCard.bajada}</p>
+            <div class="hero-meta-bar" style="justify-content:flex-start; margin-top:4px;">
+              <span>Por {tallCard.autor}</span>
+              <span>·</span>
+              <span>{formatFecha(tallCard.fecha)}</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="mid-stack">
+          <a class="red-feature-card" href={articleHref(redCard.slug)}>
+            <span class="white-pill">{redCard.categoria}</span>
+            <div class="red-feature-thumb">
+              <img src={withBase(redCard.imagen)} alt={redCard.titulo} loading="lazy" />
+            </div>
+            <h3>{redCard.titulo}</h3>
+            <small>Por {redCard.autor}</small>
+          </a>
+
+          <a class="white-feature-card" href={articleHref(whiteCard.slug)}>
+            <div class="white-feature-media">
+              <img src={withBase(whiteCard.imagen)} alt={whiteCard.titulo} loading="lazy" />
+              <span class="pill-badge">{whiteCard.categoria}</span>
+            </div>
+            <div class="white-feature-body">
+              <h3>{whiteCard.titulo}</h3>
+              <small>Por {whiteCard.autor} · {formatFecha(whiteCard.fecha)}</small>
+            </div>
+          </a>
+        </div>
+
+        <aside class="recent-panel">
+          <div class="recent-head">
+            <span>Últimas Noticias</span>
+            <button class="recent-all-btn" id="recent-all-btn" type="button">TODAS</button>
+          </div>
+          <div class="recent-list">
+            {recentList.map((n) => (
+              <a class="recent-item" href={articleHref(n.slug)}>
+                <div class="recent-thumb">
+                  <img src={withBase(n.imagen)} alt={n.titulo} loading="lazy" />
+                </div>
+                <div>
+                  <h4>{n.titulo}</h4>
+                  <small>{formatFecha(n.fecha)} · {n.categoria}</small>
+                </div>
+              </a>
+            ))}
+          </div>
+        </aside>
+      </section>
+    )}
+
+    <!-- 3. Horizontal Dark Strip with Red Cap -->
+    <section id="strip-section" class="strip-section" aria-label="Selección Salta IA">
+      <div class="strip-cap" title="Selección Salta IA">✦</div>
+      {stripPicks.map((n) => (
+        <a class="strip-card" href={articleHref(n.slug)}>
+          <img src={withBase(n.imagen)} alt="" loading="lazy" />
+          <h3>{n.titulo}</h3>
+          <small>Por {n.autor}</small>
+        </a>
+      ))}
+    </section>
+
+    <!-- 4. Dual Utility Row: Lo Más Leído + Clima Salta -->
+    <section id="utility-row" class="utility-row" aria-label="Lo más leído y clima en Salta">
+      <div class="popular-panel">
+        <div class="panel-head dark-head">
+          <span class="panel-title">♥ Lo Más Leído</span>
+          <span class="panel-tag">TOP 3 · SALTA IA</span>
+        </div>
+        <div class="popular-cols">
+          {topPopular.map((n, idx) => (
+            <a class="pop-col" href={articleHref(n.slug)}>
+              <div class="pop-top">
+                <span class="pop-cat">{n.categoria}</span>
+                <span class="pop-views">{popCounts[idx] ?? "980"}</span>
+              </div>
+              <h4>{n.titulo}</h4>
+              <p>{n.bajada}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="weather-panel">
+        <div class="panel-head light-head">
+          <span class="panel-title">☀ Clima · Salta Capital</span>
+          <div class="unit-toggle" role="group" aria-label="Unidad de temperatura">
+            <button class="unit-btn active" data-unit="C" type="button">°C</button>
+            <button class="unit-btn" data-unit="F" type="button">°F</button>
+          </div>
+        </div>
+        <div class="weather-grid" id="weather-grid">
+          {weatherSalta.map((d) => (
+            <div class="w-day">
+              <span class="w-cond">{d.cond}</span>
+              <span class="w-icon" aria-hidden="true">{d.icon}</span>
+              <span class="w-temp" data-temp-c={d.c}>{d.c}°</span>
+              <span class="w-date">{d.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Visual Photo-Card Grid (Filterable by Category & Search) -->
+    <section class="feed-section" aria-label="Explorar noticias">
+      <div class="sec-head">
+        <h2 class="sec-title" id="feed-heading">Más en Salta IA</h2>
+        <span class="sec-meta" id="feed-count">{allNews.length} notas</span>
+      </div>
+
+      <div id="cards-grid" class="cards-grid">
+        {allNews.map((n, idx) => (
+          <a
+            class="photo-card news-filter-card"
+            href={articleHref(n.slug)}
+            data-cat={n.categoria}
+            data-search={`${n.titulo} ${n.bajada} ${n.categoria} ${n.autor} ${n.etiquetas.join(" ")}`.toLowerCase()}
+            data-index={idx}
+            style={idx >= 6 ? "display:none;" : ""}
+          >
+            <img class="bg-img" src={withBase(n.imagen)} alt={n.titulo} loading="lazy" />
+            {n.resumenIA.length > 0 && <span class="card-corner-icon" title="Con Resumen IA">✦</span>}
+            <div class="photo-card-content">
+              <span class="pill-badge">{n.categoria}</span>
+              <h3>{n.titulo}</h3>
+              <div class="card-meta">Por {n.autor} · {formatFecha(n.fecha)}</div>
+            </div>
+          </a>
+        ))}
+        <div class="empty-state" id="empty-state" hidden>
+          <p style="margin:0; font-weight:800; color:var(--text);">No encontramos noticias con ese filtro.</p>
+          <p style="margin:6px 0 0;">Probá con otra palabra o volvé a Portada.</p>
+        </div>
+      </div>
+
+      {allNews.length > 6 && (
+        <div class="load-more-row" id="load-more-row">
+          <span class="lm-stat">{allNews.length} NOTAS</span>
+          <button class="lm-btn" id="load-more-btn" type="button">↻ VER TODAS LAS NOTICIAS</button>
+          <span class="lm-stat">SALTA · NOA</span>
+        </div>
+      )}
+    </section>
+
+    <!-- 6. Trust / Value Strip Banner -->
+    <section class="trust-strip" aria-label="Propuesta de valor">
+      <div class="trust-item">
+        <span class="trust-icon ti-red">✎</span>
+        <div>
+          <h4>Periodismo de Calidad</h4>
+          <p>Cobertura verificada de Salta y el Norte Argentino.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon ti-purple">✦</span>
+        <div>
+          <h4>Claves con IA</h4>
+          <p>Cada nota incluye un resumen en 3 puntos clave.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon ti-amber">➤</span>
+        <div>
+          <h4>Astro + GitHub Pages</h4>
+          <p>Ultra rápido, tipado en TypeScript y listo para redes.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <style>
+    .hero-slide {
+      position: relative;
+      width: 100%;
+      min-height: 450px;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-slide > img.bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75);
+    }
+  </style>
+
+  <script>
+    // Hero carousel
+    const slidePanels = Array.from(document.querySelectorAll<HTMLElement>("[data-slide-panel]"));
+    const slideDots = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-slide-dot]"));
+    let slideIdx = 0;
+
+    function showSlide(nextIdx: number) {
+      if (slidePanels.length === 0) return;
+      slideIdx = (nextIdx + slidePanels.length) % slidePanels.length;
+      slidePanels.forEach((p, i) => (p.style.display = i === slideIdx ? "flex" : "none"));
+      slideDots.forEach((d, i) => d.classList.toggle("active", i === slideIdx));
+    }
+
+    document.getElementById("hero-prev")?.addEventListener("click", () => showSlide(slideIdx - 1));
+    document.getElementById("hero-next")?.addEventListener("click", () => showSlide(slideIdx + 1));
+    slideDots.forEach((dot, i) => dot.addEventListener("click", () => showSlide(i)));
+    setInterval(() => {
+      if (activeCat === "Todas" && !searchQuery) showSlide(slideIdx + 1);
+    }, 7000);
+
+    // Weather unit toggle
+    document.querySelectorAll<HTMLButtonElement>(".unit-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const unit = btn.dataset.unit;
+        document.querySelectorAll(".unit-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll<HTMLElement>("[data-temp-c]").forEach((el) => {
+          const c = Number(el.dataset.tempC || "0");
+          el.textContent = unit === "F" ? `${Math.round((c * 9) / 5 + 32)}°` : `${c}°`;
+        });
+      });
+    });
+
+    // Category filter & live search
+    let activeCat = "Todas";
+    let searchQuery = "";
+    let showAll = false;
+
+    const heroEl = document.getElementById("hero-slider");
+    const bentoEl = document.getElementById("editorial-bento");
+    const stripEl = document.getElementById("strip-section");
+    const utilEl = document.getElementById("utility-row");
+    const filterBanner = document.getElementById("filter-banner");
+    const filterBannerText = document.getElementById("filter-banner-text");
+    const feedHeading = document.getElementById("feed-heading");
+    const feedCount = document.getElementById("feed-count");
+    const loadMoreRow = document.getElementById("load-more-row");
+    const emptyState = document.getElementById("empty-state");
+    const cards = Array.from(document.querySelectorAll<HTMLElement>(".news-filter-card"));
+    const searchInput = document.getElementById("search-input") as HTMLInputElement | null;
+    const searchDrawer = document.getElementById("search-drawer");
+    const menuDrawer = document.getElementById("menu-drawer");
+
+    function applyFilter() {
+      const q = searchQuery.trim().toLowerCase();
+      const isFiltered = activeCat !== "Todas" || q !== "";
+
+      if (heroEl) heroEl.style.display = isFiltered ? "none" : "flex";
+      if (bentoEl) bentoEl.style.display = isFiltered ? "none" : "grid";
+      if (stripEl) stripEl.style.display = isFiltered ? "none" : "grid";
+      if (utilEl) utilEl.style.display = isFiltered ? "none" : "grid";
+
+      if (filterBanner && filterBannerText) {
+        filterBanner.hidden = !isFiltered;
+        if (isFiltered) {
+          filterBannerText.textContent = q ? `Buscando "${searchQuery}" en Salta IA` : `Sección: ${activeCat}`;
+        }
+      }
+
+      let matched = 0;
+      cards.forEach((card) => {
+        const cat = card.dataset.cat || "";
+        const hay = card.dataset.search || "";
+        const ok = (activeCat === "Todas" || cat === activeCat) && (!q || hay.includes(q));
+        if (ok) {
+          matched++;
+          const visible = isFiltered || showAll || matched <= 6;
+          card.style.display = visible ? "flex" : "none";
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      if (emptyState) emptyState.hidden = matched > 0;
+      if (feedHeading) feedHeading.textContent = isFiltered ? (q ? `Resultados para "${searchQuery}"` : activeCat) : "Más en Salta IA";
+      if (feedCount) feedCount.textContent = `${matched} ${matched === 1 ? "nota" : "notas"}`;
+      if (loadMoreRow) loadMoreRow.style.display = !isFiltered && !showAll && matched > 6 ? "flex" : "none";
+    }
+
+    function setCategory(cat: string) {
+      activeCat = cat;
+      document.querySelectorAll<HTMLButtonElement>(".cat-link").forEach((b) => {
+        b.classList.toggle("active", b.dataset.category === cat);
+      });
+      applyFilter();
+    }
+
+    document.querySelectorAll<HTMLButtonElement>(".cat-link").forEach((btn) => {
+      btn.addEventListener("click", () => setCategory(btn.dataset.category || "Todas"));
+    });
+
+    document.getElementById("reset-filter-btn")?.addEventListener("click", () => {
+      searchQuery = "";
+      if (searchInput) searchInput.value = "";
+      setCategory("Todas");
+    });
+
+    document.getElementById("load-more-btn")?.addEventListener("click", () => {
+      showAll = true;
+      applyFilter();
+    });
+
+    document.getElementById("recent-all-btn")?.addEventListener("click", () => {
+      showAll = true;
+      applyFilter();
+      document.getElementById("feed-heading")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("search-toggle")?.addEventListener("click", () => {
+      if (!searchDrawer) return;
+      searchDrawer.hidden = !searchDrawer.hidden;
+      if (!searchDrawer.hidden) {
+        if (menuDrawer) menuDrawer.hidden = true;
+        searchInput?.focus();
+      }
+    });
+
+    document.getElementById("search-clear")?.addEventListener("click", () => {
+      searchQuery = "";
+      if (searchInput) searchInput.value = "";
+      if (searchDrawer) searchDrawer.hidden = true;
+      applyFilter();
+    });
+
+    searchInput?.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      applyFilter();
+    });
+
+    const initialHash = decodeURIComponent(window.location.hash.replace("#", ""));
+    if (initialHash) setCategory(initialHash);
+  </script>
+</BaseLayout>
