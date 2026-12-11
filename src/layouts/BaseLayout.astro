@@ -45,7 +45,7 @@ const ogImage = image.startsWith("http") ? image : withBase(image);
     <script is:inline>
       (function () {
         const saved = localStorage.getItem("salta-ia-theme");
-        const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const dark = saved === "dark";
         document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
       })();
     </script>
