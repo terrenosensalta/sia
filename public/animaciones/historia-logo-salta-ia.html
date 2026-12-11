@@ -467,17 +467,11 @@
         ctx.textBaseline = "middle";
         ctx.fillText("EN VIVO · SALTA", 130, 119);
 
-        // Live clock
-        const now = new Date();
-        const hhmm = now.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false });
-        const colon = Math.floor(t * 2) % 2 === 0;
+        // Region label (no clock)
         ctx.textAlign = "right";
-        ctx.fillStyle = fg;
-        ctx.font = '800 40px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(colon ? hhmm : hhmm.replace(":", " "), W - 68, 108);
         ctx.fillStyle = muted;
-        ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("NOA · ARGENTINA", W - 68, 144);
+        ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("NOA · ARGENTINA", W - 68, 119);
         ctx.restore();
       }
 
