@@ -20,6 +20,7 @@ const { isHome = false } = Astro.props;
           </svg>
         </button>
         <div class="h-socials">
+          <a href={withBase("panel/")}>Panel Auto</a>
           <a href={withBase("placas/generador.html")}>Placas</a>
           <a href={withBase("identidad/")}>Identidad</a>
         </div>
@@ -85,6 +86,7 @@ const { isHome = false } = Astro.props;
   <div class="menu-drawer" id="menu-drawer" hidden>
     <div class="container menu-drawer-inner">
       <a href={withBase("")}>Portada</a>
+      <a href={withBase("panel/")}>Panel de Placas Automatizadas</a>
       <a href={withBase("placas/generador.html")}>Generador de Placas</a>
       <a href={withBase("identidad/")}>Manual de Identidad</a>
       <a href={withBase("rss.xml")}>Feed RSS</a>

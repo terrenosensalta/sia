@@ -1,0 +1,52 @@
+name: Automatizar Noticias y Placas (Salta IA)
+
+on:
+  schedule:
+    # Ejecuta cada 2 horas de forma 100% automática
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Cantidad máxima de noticias nuevas por corrida"
+        required: false
+        default: "6"
+
+permissions:
+  contents: write
+
+jobs:
+  recopilar-y-publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Recopilar noticias nuevas de las fuentes configuradas
+        run: node scripts/recopilar-noticias.mjs --limit "${{ github.event.inputs.limit || '6' }}"
+
+      - name: Generar placas PNG 1080x1080 automáticamente
+        run: node scripts/generar-placas.mjs
+
+      - name: Compilar portal Astro (docs/)
+        run: npm run build
+
+      - name: Publicar cambios en GitHub Pages
+        run: |
+          git config user.name "Salta IA Bot"
+          git config user.email "bot@salta-ia.local"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sin noticias nuevas en esta corrida."
+          else
+            git commit -m "Auto: nuevas noticias y placas recopiladas ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi

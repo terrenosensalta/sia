@@ -1,0 +1,56 @@
+{
+  "actualizado": "2026-12-10T22:35:00-03:00",
+  "limitePorCorrida": 10,
+  "fuentes": [
+    {
+      "id": "holasalta",
+      "nombre": "HolaSalta",
+      "web": "https://holasalta.com/",
+      "rss": [
+        "https://holasalta.com/feed/",
+        "https://holasalta.com/rss"
+      ],
+      "categoriaDefault": "Salta",
+      "maxItems": 3,
+      "activo": true
+    },
+    {
+      "id": "quepasasalta",
+      "nombre": "Qué Pasa Salta",
+      "web": "https://www.quepasasalta.com.ar/",
+      "rss": [
+        "https://www.quepasasalta.com.ar/rss/ultimas-noticias.xml",
+        "https://www.quepasasalta.com.ar/feed/",
+        "https://www.quepasasalta.com.ar/rss/"
+      ],
+      "categoriaDefault": "Salta",
+      "maxItems": 3,
+      "activo": true
+    },
+    {
+      "id": "informatesalta",
+      "nombre": "InformateSalta",
+      "web": "https://informatesalta.com.ar/",
+      "rss": [
+        "https://informatesalta.com.ar/rss",
+        "https://informatesalta.com.ar/feed/",
+        "https://informatesalta.com.ar/rss.xml"
+      ],
+      "categoriaDefault": "Salta",
+      "maxItems": 3,
+      "activo": true
+    },
+    {
+      "id": "infobae",
+      "nombre": "Infobae",
+      "web": "https://www.infobae.com/",
+      "rss": [
+        "https://www.infobae.com/arc/outboundfeeds/rss/",
+        "https://www.infobae.com/feeds/rss/"
+      ],
+      "categoriaDefault": "Política",
+      "maxItems": 3,
+      "activo": true
+    }
+  ]
+}

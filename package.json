@@ -9,6 +9,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "importar": "node scripts/importar-gnews.mjs",
+    "recopilar": "node scripts/recopilar-noticias.mjs",
+    "placas": "node scripts/generar-placas.mjs",
+    "auto": "node scripts/recopilar-noticias.mjs && node scripts/generar-placas.mjs && npm run build",
     "publicar": "node scripts/publicar.mjs"
   },
   "dependencies": {

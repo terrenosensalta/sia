@@ -1,0 +1,198 @@
+{
+  "actualizado": "2026-12-11T01:40:06.123Z",
+  "fuentes": [
+    {
+      "id": "holasalta",
+      "nombre": "HolaSalta",
+      "web": "https://holasalta.com/",
+      "rss": [
+        "https://holasalta.com/feed/",
+        "https://holasalta.com/rss"
+      ],
+      "categoriaDefault": "Salta",
+      "maxItems": 3,
+      "activo": true
+    },
+    {
+      "id": "quepasasalta",
+      "nombre": "Qué Pasa Salta",
+      "web": "https://www.quepasasalta.com.ar/",
+      "rss": [
+        "https://www.quepasasalta.com.ar/rss/ultimas-noticias.xml",
+        "https://www.quepasasalta.com.ar/feed/",
+        "https://www.quepasasalta.com.ar/rss/"
+      ],
+      "categoriaDefault": "Salta",
+      "maxItems": 3,
+      "activo": true
+    },
+    {
+      "id": "informatesalta",
+      "nombre": "InformateSalta",
+      "web": "https://informatesalta.com.ar/",
+      "rss": [
+        "https://informatesalta.com.ar/rss",
+        "https://informatesalta.com.ar/feed/",
+        "https://informatesalta.com.ar/rss.xml"
+      ],
+      "categoriaDefault": "Salta",
+      "maxItems": 3,
+      "activo": true
+    },
+    {
+      "id": "infobae",
+      "nombre": "Infobae",
+      "web": "https://www.infobae.com/",
+      "rss": [
+        "https://www.infobae.com/arc/outboundfeeds/rss/",
+        "https://www.infobae.com/feeds/rss/"
+      ],
+      "categoriaDefault": "Política",
+      "maxItems": 3,
+      "activo": true
+    }
+  ],
+  "totalPlacas": 10,
+  "items": [
+    {
+      "slug": "profundo-dolor-fallecio-un-queridisimo-sacerdote-que-marco-salta-par",
+      "titulo": "Profundo dolor: falleció un queridísimo sacerdote que marcó Salta para siempre",
+      "titularPlaca": "Profundo dolor: falleció un queridísimo sacerdote que marcó Salta para siempre",
+      "bajada": "El sacerdote salesiano oriundo de San Juan falleció este jueves y generó profundo pesar entre fieles, exalumnos y comunidades educativas de Tucumán, Salta y San",
+      "categoria": "Salta",
+      "fuente": "Qué Pasa Salta",
+      "fuenteId": "quepasasalta",
+      "fuenteUrl": "https://www.quepasasalta.com.ar/salta/tristeza-en-la-comunidad-salesiana-murio-el-padre-wenceslao-aguero-historico-docente-y-confesor",
+      "fecha": "2026-12-11T01:39:59.937Z",
+      "imagen": "assets/img/fuentes/profundo-dolor-fallecio-un-queridisimo-sacerdote-que-marco-salta-par.jpg",
+      "placa": "placas/generadas/profundo-dolor-fallecio-un-queridisimo-sacerdote-que-marco-salta-par.png",
+      "estado": "publicada"
+    },
+    {
+      "slug": "gimnasia-y-tiro-mentesana-rompio-el-silencio-en-medio-de-una-deuda-d",
+      "titulo": "Gimnasia y Tiro: Mentesana rompió el silencio en medio de una deuda de $600 millones",
+      "titularPlaca": "Gimnasia y Tiro: Mentesana rompió el silencio en medio de una deuda de $600 millones",
+      "bajada": "El presidente del Albo habló sobre la situación económica de la institución Millonaria, a pocos días de cumplirse tres meses de atraso salarial. El club debería al rededor de $600",
+      "categoria": "Deportes",
+      "fuente": "Qué Pasa Salta",
+      "fuenteId": "quepasasalta",
+      "fuenteUrl": "https://www.quepasasalta.com.ar/tiro-libre/gimnasia-y-tiro-mentesana-rompio-el-silencio-en-medio-de-una-deuda-de-600-millones-3251",
+      "fecha": "2026-12-11T01:39:59.529Z",
+      "imagen": "assets/img/fuentes/gimnasia-y-tiro-mentesana-rompio-el-silencio-en-medio-de-una-deuda-d.jpg",
+      "placa": "placas/generadas/gimnasia-y-tiro-mentesana-rompio-el-silencio-en-medio-de-una-deuda-d.png",
+      "estado": "publicada"
+    },
+    {
+      "slug": "se-acerca-un-tormenton-a-salta-alerta-naranja-y-amarilla-para-estas-",
+      "titulo": "Se acerca un tormentón a Salta: alerta naranja y amarilla para estas zonas",
+      "titularPlaca": "Se acerca un tormentón a Salta: alerta naranja y amarilla para estas zonas",
+      "bajada": "La advertencia se extenderá hasta la madrugada del viernes, con diferencias según el",
+      "categoria": "Salta",
+      "fuente": "Qué Pasa Salta",
+      "fuenteId": "quepasasalta",
+      "fuenteUrl": "https://www.quepasasalta.com.ar/salta/alerta-naranja-amarilla-tormentas-salta-hoy-10-diciembre",
+      "fecha": "2026-12-11T01:39:59.306Z",
+      "imagen": "assets/img/fuentes/se-acerca-un-tormenton-a-salta-alerta-naranja-y-amarilla-para-estas-.png",
+      "placa": "placas/generadas/se-acerca-un-tormenton-a-salta-alerta-naranja-y-amarilla-para-estas-.png",
+      "estado": "publicada"
+    },
+    {
+      "slug": "atencion-con-el-efectivo-y-los-vencimientos-el-ano-cierra-con-8-dias",
+      "titulo": "¡Atención con el efectivo y los vencimientos! El año cierra con 8 días sin bancos por los fines de semana XXL de Navidad y Año Nuevo",
+      "titularPlaca": "¡Atención con el efectivo y los vencimientos! El año cierra con 8 días sin bancos por los fines de…",
+      "bajada": "Con la llegada de las Fiestas de fin de año, el calendario financiero tendrá un fuerte parate que obligará a los usuarios, comerciantes y empresas a organizar sus trámites con anticipación. Entre Navidad y Año Nuevo, habrá un total de 8…",
+      "categoria": "Economía",
+      "fuente": "InformateSalta",
+      "fuenteId": "informatesalta",
+      "fuenteUrl": "https://informatesalta.com.ar/sociedad/-atencion-con-el-efectivo-y-los-vencimientos---el-ano-cierra-con-8-dias-sin-bancos-por-los-fines-de-semana-xxl-de-navidad-y-ano-nuevo_a6b1a9134e87555fbe9b2d25a",
+      "fecha": "2026-12-11T01:35:00.000Z",
+      "imagen": "assets/img/fuentes/atencion-con-el-efectivo-y-los-vencimientos-el-ano-cierra-con-8-dias.jpg",
+      "placa": "placas/generadas/atencion-con-el-efectivo-y-los-vencimientos-el-ano-cierra-con-8-dias.png",
+      "estado": "publicada"
+    },
+    {
+      "slug": "avena-garbanzos-y-lentejas-los-alimentos-que-combinan-fibra-soluble-",
+      "titulo": "Avena, garbanzos y lentejas: los alimentos que combinan fibra soluble y proteína vegetal para cuidar la digestión",
+      "titularPlaca": "Avena, garbanzos y lentejas: los alimentos que combinan fibra soluble y proteína vegetal para cuidar…",
+      "bajada": "La avena, los garbanzos y las lentejas concentran fibras fermentables y proteína vegetal que pueden mejorar el tránsito intestinal, modificar la consistencia de las heces y alimentar a las bacterias del colon asociadas con una microbiota…",
+      "categoria": "Sociedad",
+      "fuente": "Infobae",
+      "fuenteId": "infobae",
+      "fuenteUrl": "https://www.infobae.com/mexico/2026/12/11/avena-garbanzos-y-lentejas-los-alimentos-que-combinan-fibra-soluble-y-proteina-vegetal-para-cuidar-la-digestion/",
+      "fecha": "2026-12-11T01:35:00.000Z",
+      "imagen": "assets/img/fuentes/avena-garbanzos-y-lentejas-los-alimentos-que-combinan-fibra-soluble-.jpg",
+      "placa": "placas/generadas/avena-garbanzos-y-lentejas-los-alimentos-que-combinan-fibra-soluble-.png",
+      "estado": "publicada"
+    },
+    {
+      "slug": "muere-victor-pimentel-arquitecto-peruano-que-participo-en-la-elabora",
+      "titulo": "Muere Víctor Pimentel, arquitecto peruano que participó en la elaboración de la Carta de Venecia y dedicó su vida a proteger el patrimonio",
+      "titularPlaca": "Muere Víctor Pimentel, arquitecto peruano que participó en la elaboración de la Carta de Venecia y…",
+      "bajada": "A los 98 años, falleció el especialista que contribuyó a establecer principios internacionales para la conservación de",
+      "categoria": "Sociedad",
+      "fuente": "Infobae",
+      "fuenteId": "infobae",
+      "fuenteUrl": "https://www.infobae.com/peru/2026/12/11/muere-victor-pimentel-arquitecto-peruano-que-participo-en-la-elaboracion-de-la-carta-de-venecia-y-dedico-su-vida-a-proteger-el-patrimonio/",
+      "fecha": "2026-12-11T01:34:23.000Z",
+      "imagen": "assets/img/fuentes/muere-victor-pimentel-arquitecto-peruano-que-participo-en-la-elabora.jpg",
+      "placa": "placas/generadas/muere-victor-pimentel-arquitecto-peruano-que-participo-en-la-elabora.png",
+      "estado": "publicada"
+    },
+    {
+      "slug": "secuestraron-320-kilos-de-hojas-de-coca-tras-una-persecucion-en-la-p",
+      "titulo": "Secuestraron 320 kilos de hojas de coca tras una persecución en La Poma",
+      "titularPlaca": "Secuestraron 320 kilos de hojas de coca tras una persecución en La Poma",
+      "bajada": "La intervención se realizó durante la mañana, a partir de una alerta ciudadana. Tras una persecución, secuestraron dos camionetas y demoraron a cuatro hombres en los parajes El Cardonal y El Saladillo. Con la colaboración de Drogas…",
+      "categoria": "Salta",
+      "fuente": "HolaSalta",
+      "fuenteId": "holasalta",
+      "fuenteUrl": "https://holasalta.com/post/secuestraron-320-kilos-de-hojas-de-coca-tras-una-persecucion-en-la-poma/",
+      "fecha": "2026-12-11T01:10:28.000Z",
+      "imagen": "assets/img/fuentes/secuestraron-320-kilos-de-hojas-de-coca-tras-una-persecucion-en-la-p.jpg",
+      "placa": "placas/generadas/secuestraron-320-kilos-de-hojas-de-coca-tras-una-persecucion-en-la-p.png",
+      "estado": "publicada"
+    },
+    {
+      "slug": "maxima-precaucion-esta-noche-alerta-naranja-por-tormentas-severas-y-",
+      "titulo": "¡MÁXIMA PRECAUCIÓN ESTA NOCHE! Alerta naranja por tormentas severas y granizo en Metán, Rosario de la Frontera y Anta",
+      "titularPlaca": "¡MÁXIMA PRECAUCIÓN ESTA NOCHE! Alerta naranja por tormentas severas y granizo en Metán, Rosario de la…",
+      "bajada": "El sur y el este de la provincia atraviesan horas críticas en materia climática. De acuerdo con el reporte difundido por el Servicio Meteorológico Nacional (SMN) y Defensa Civil de Salta, los departamentos de Metán, Rosario de la Frontera…",
+      "categoria": "Salta",
+      "fuente": "InformateSalta",
+      "fuenteId": "informatesalta",
+      "fuenteUrl": "https://informatesalta.com.ar/clima/-maxima-precaucion-en-el-sur-de-salta--metan--rosario-de-la-frontera-y-anta-bajo-alerta-naranja-por-tormentas-severas--granizo-y-rafagas-de-mas-de-90-km-h_a6b1b4dc5e87555fbe9c481ad",
+      "fecha": "2026-12-11T00:58:00.000Z",
+      "imagen": "assets/img/fuentes/maxima-precaucion-esta-noche-alerta-naranja-por-tormentas-severas-y-.jpg",
+      "placa": "placas/generadas/maxima-precaucion-esta-noche-alerta-naranja-por-tormentas-severas-y-.png",
+      "estado": "publicada"
+    },
+    {
+      "slug": "analisis-internacional-el-impacto-social-de-los-tres-anos-de-gestion",
+      "titulo": "Análisis internacional: el impacto social de los tres años de gestión de Javier Milei",
+      "titularPlaca": "Análisis internacional: el impacto social de los tres años de gestión de Javier Milei",
+      "bajada": "Un informe de The New York Times destaca los logros macroeconómicos del Gobierno, pero advierte que la recuperación aún no llega a la mayoría de los",
+      "categoria": "Política",
+      "fuente": "HolaSalta",
+      "fuenteId": "holasalta",
+      "fuenteUrl": "https://holasalta.com/post/analisis-internacional-el-impacto-social-de-los-tres-anos-de-gestion-de-javier-milei/",
+      "fecha": "2026-12-10T23:00:37.000Z",
+      "imagen": "assets/img/fuentes/analisis-internacional-el-impacto-social-de-los-tres-anos-de-gestion.jpg",
+      "placa": "placas/generadas/analisis-internacional-el-impacto-social-de-los-tres-anos-de-gestion.png",
+      "estado": "publicada"
+    },
+    {
+      "slug": "dictaran-la-pena-para-el-cardiologo-ricardo-javier-fernandez-por-abu",
+      "titulo": "Dictarán la pena para el cardiólogo Ricardo Javier Fernández por abuso sexual",
+      "titularPlaca": "Dictarán la pena para el cardiólogo Ricardo Javier Fernández por abuso sexual",
+      "bajada": "El médico, hallado culpable de abuso sexual con acceso carnal continuado contra su exesposa, conocerá la sentencia tras un juicio que se extendió por seis",
+      "categoria": "Salta",
+      "fuente": "HolaSalta",
+      "fuenteId": "holasalta",
+      "fuenteUrl": "https://holasalta.com/post/dictaran-la-pena-para-el-cardiologo-ricardo-javier-fernandez-por-abuso-sexual/",
+      "fecha": "2026-12-10T22:06:28.000Z",
+      "imagen": "assets/img/fuentes/dictaran-la-pena-para-el-cardiologo-ricardo-javier-fernandez-por-abu.jpg",
+      "placa": "placas/generadas/dictaran-la-pena-para-el-cardiologo-ricardo-javier-fernandez-por-abu.png",
+      "estado": "publicada"
+    }
+  ]
+}
