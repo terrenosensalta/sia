@@ -24,7 +24,7 @@
     }
     .stage-wrap {
       position: relative;
-      height: min(84vh, 860px);
+      height: min(82vh, 840px);
       aspect-ratio: 9 / 16;
       border-radius: 20px;
       overflow: hidden;
@@ -68,6 +68,7 @@
       font-size: 0.8rem;
       color: #52525b;
       min-height: 18px;
+      text-align: center;
     }
     body.clean-mode {
       padding: 0;
@@ -90,12 +91,13 @@
   </div>
 
   <div class="controls">
-    <button class="btn" id="replay-btn" type="button">↻ Repetir Intro (6s)</button>
-    <button class="btn" id="bg-toggle-btn" type="button">Cambiar a Fondo Oscuro</button>
-    <button class="btn btn-red" id="record-btn" type="button">⬇ Descargar Video Historia (1080×1920)</button>
-    <a class="btn" href="../">← Volver al Portal</a>
+    <button class="btn" id="replay-btn" type="button">▶ Reproducir con Sonido (6s)</button>
+    <button class="btn" id="sound-toggle-btn" type="button">🔊 Sonido: ON</button>
+    <button class="btn" id="bg-toggle-btn" type="button">Fondo Oscuro</button>
+    <button class="btn btn-red" id="record-btn" type="button">⬇ Descargar Video con Sonido (1080×1920)</button>
+    <a class="btn" href="../">← Portal</a>
   </div>
-  <div class="status" id="status">Formato vertical 9:16 (1080×1920 · 60fps · Fondo claro) — Listo para Historias, Reels y WhatsApp.</div>
+  <div class="status" id="status">Formato 9:16 (1080×1920 · 60fps · Fondo claro + audio noticiero). Haz clic en "Reproducir con Sonido" o "Descargar Video".</div>
 
   <script>
     if (new URLSearchParams(location.search).get("clean") === "1") {
@@ -105,6 +107,7 @@
     const canvas = document.getElementById("stage");
     const ctx = canvas.getContext("2d");
     const replayBtn = document.getElementById("replay-btn");
+    const soundToggleBtn = document.getElementById("sound-toggle-btn");
     const bgToggleBtn = document.getElementById("bg-toggle-btn");
     const recordBtn = document.getElementById("record-btn");
     const statusEl = document.getElementById("status");
@@ -119,7 +122,163 @@
     const INK = "#0E0F12";
 
     let isLight = true;
+    let soundEnabled = true;
 
+    // =========================================================
+    // Broadcast TV News Audio Synthesizer (Web Audio API)
+    // =========================================================
+    let audioCtx = null;
+    let audioDest = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        audioDest = audioCtx.createMediaStreamDestination();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function connectOut(node) {
+      node.connect(audioCtx.destination);
+      if (audioDest) node.connect(audioDest);
+    }
+
+    function playBroadcastJingle() {
+      if (!soundEnabled) return;
+      ensureAudio();
+
+      const now = audioCtx.currentTime + 0.03;
+
+      // Master gain with clean fade-out at 5.6s
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.85, now);
+      master.gain.setValueAtTime(0.85, now + 5.2);
+      master.gain.exponentialRampToValueAtTime(0.001, now + 5.95);
+      connectOut(master);
+
+      // 1. Opening Broadcast Whoosh (0.0s -> 0.9s)
+      const noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 1.1, audioCtx.sampleRate);
+      const ch = noiseBuf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuf;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.value = 2.6;
+      filter.frequency.setValueAtTime(220, now);
+      filter.frequency.exponentialRampToValueAtTime(2400, now + 0.45);
+      filter.frequency.exponentialRampToValueAtTime(340, now + 0.95);
+
+      const whooshGain = audioCtx.createGain();
+      whooshGain.gain.setValueAtTime(0.001, now);
+      whooshGain.gain.linearRampToValueAtTime(0.42, now + 0.35);
+      whooshGain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
+
+      noise.connect(filter);
+      filter.connect(whooshGain);
+      whooshGain.connect(master);
+      noise.start(now);
+      noise.stop(now + 1.05);
+
+      // 2. Percussive Sub-Bass Hits for S · I · A lock-in (0.78s, 0.92s, 1.06s)
+      [0.78, 0.92, 1.06].forEach((offset, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "triangle";
+        const startFreq = idx === 2 ? 150 : 115;
+        osc.frequency.setValueAtTime(startFreq, now + offset);
+        osc.frequency.exponentialRampToValueAtTime(42, now + offset + 0.22);
+
+        g.gain.setValueAtTime(idx === 2 ? 0.55 : 0.36, now + offset);
+        g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.28);
+
+        osc.connect(g);
+        g.connect(master);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.3);
+      });
+
+      // 3. Signature 4-Note TV News Broadcast Chime (D5 -> A5 -> G5 -> A5)
+      const notes = [
+        { time: 1.12, freq: 587.33, dur: 0.42, vol: 0.26 }, // D5
+        { time: 1.32, freq: 880.0, dur: 0.42, vol: 0.28 },  // A5
+        { time: 1.54, freq: 783.99, dur: 0.45, vol: 0.25 }, // G5
+        { time: 1.78, freq: 1174.66, dur: 1.25, vol: 0.3 }, // D6 hero resolve
+      ];
+
+      notes.forEach(({ time, freq, dur, vol }) => {
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+
+        osc1.type = "sine";
+        osc2.type = "triangle";
+        osc1.frequency.setValueAtTime(freq, now + time);
+        osc2.frequency.setValueAtTime(freq * 2, now + time);
+
+        const g2 = audioCtx.createGain();
+        g2.gain.value = 0.18;
+
+        g.gain.setValueAtTime(0.001, now + time);
+        g.gain.linearRampToValueAtTime(vol, now + time + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + time + dur);
+
+        osc1.connect(g);
+        osc2.connect(g2);
+        g2.connect(g);
+        g.connect(master);
+
+        osc1.start(now + time);
+        osc2.start(now + time);
+        osc1.stop(now + time + dur + 0.05);
+        osc2.stop(now + time + dur + 0.05);
+      });
+
+      // 4. Warm Broadcast Studio Pad Chord (D3 + A3 + F#4) from 1.75s -> 5.4s
+      [146.83, 220.0, 369.99].forEach((freq) => {
+        const osc = audioCtx.createOscillator();
+        const padFilter = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, now + 1.75);
+        padFilter.type = "lowpass";
+        padFilter.frequency.setValueAtTime(650, now + 1.75);
+
+        g.gain.setValueAtTime(0.001, now + 1.75);
+        g.gain.linearRampToValueAtTime(0.065, now + 2.2);
+        g.gain.setValueAtTime(0.06, now + 4.8);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 5.6);
+
+        osc.connect(padFilter);
+        padFilter.connect(g);
+        g.connect(master);
+        osc.start(now + 1.75);
+        osc.stop(now + 5.65);
+      });
+
+      // 5. Crisp Newsroom Telemetry Pulse Ticks (120 BPM)
+      for (let step = 0; step < 8; step++) {
+        const tTick = 1.9 + step * 0.42;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(step % 2 === 0 ? 1760 : 1320, now + tTick);
+        g.gain.setValueAtTime(0.045, now + tTick);
+        g.gain.exponentialRampToValueAtTime(0.001, now + tTick + 0.045);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(now + tTick);
+        osc.stop(now + tTick + 0.05);
+      }
+    }
+
+    // =========================================================
+    // Visual Broadcast Motion Engine (60fps Canvas 1080x1920)
+    // =========================================================
     const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
     const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
     const easeOutBack = (t) => {
@@ -206,9 +365,7 @@
     function drawFrame(ms) {
       const t = (ms % DURATION) / 1000;
 
-      // 1. Studio Backdrop (Light by default)
-      const bgFill = isLight ? "#FAF9F7" : "#090A0F";
-      ctx.fillStyle = bgFill;
+      ctx.fillStyle = isLight ? "#FAF9F7" : "#090A0F";
       ctx.fillRect(0, 0, W, H);
 
       const bgGlow = ctx.createRadialGradient(W / 2, H * 0.44, 60, W / 2, H * 0.44, 880);
@@ -224,21 +381,14 @@
       ctx.fillStyle = bgGlow;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle architectural newsroom grid + radar arcs
       ctx.save();
       ctx.strokeStyle = isLight ? "rgba(14, 15, 18, 0.05)" : "rgba(255, 255, 255, 0.045)";
       ctx.lineWidth = 1.5;
       for (let x = 0; x <= W; x += 90) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, H);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
       }
       for (let y = 0; y <= H; y += 90) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(W, y);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
       }
 
       const radarAlpha = clamp((t - 0.5) * 1.2, 0, isLight ? 0.18 : 0.24);
@@ -252,7 +402,6 @@
       }
       ctx.restore();
 
-      // 2. Opening Diagonal Broadcast Speed Wipes (0.0s -> 1.1s)
       if (t < 1.25) {
         const p = easeInOutCubic(clamp(t / 0.95));
         const shift = -W + p * (W * 2.5);
@@ -269,7 +418,6 @@
         ctx.restore();
       }
 
-      // 3. Shockwave Ring when Logo Locks In
       if (t > 0.95 && t < 2.3) {
         const rp = clamp((t - 0.95) / 1.2);
         const rad = 120 + easeOutExpo(rp) * 520;
@@ -282,7 +430,6 @@
         ctx.restore();
       }
 
-      // 4. Vibrant Signal-Red Broadcast Center Card Behind SIA Monogram
       const boxProg = easeOutExpo(clamp((t - 0.55) / 0.55));
       if (boxProg > 0) {
         const bw = 640 * boxProg;
@@ -304,14 +451,12 @@
         ctx.restore();
       }
 
-      // 5. Geometric SIA Monogram Assembly
       const sProg = clamp((t - 0.78) / 0.42);
       const iProg = clamp((t - 0.92) / 0.42);
       const aProg = clamp((t - 1.06) / 0.42);
       const sheenX = t > 2.2 && t < 3.4 ? -30 + ((t - 2.2) / 1.2) * 210 : -100;
       drawSIA(W / 2, H * 0.44, 3.45, sProg, iProg, aProg, sheenX);
 
-      // 6. Kinetic Wordmark "SALTA IA." + Slogan Below Badge
       const titleProg = easeOutExpo(clamp((t - 1.45) / 0.55));
       if (titleProg > 0) {
         ctx.save();
@@ -323,7 +468,6 @@
         ctx.fillStyle = isLight ? INK : "#FFFFFF";
         ctx.fillText("SALTA IA", W / 2, ty);
 
-        // Red signal accent bar
         const lineW = 240 * easeOutExpo(clamp((t - 1.7) / 0.45));
         ctx.fillStyle = RED;
         roundRect((W - lineW) / 2, ty + 58, lineW, 8, 4);
@@ -337,17 +481,14 @@
         ctx.restore();
       }
 
-      // 7. Broadcast HUD: Top Bar + "EN VIVO · SALTA" + Lower-Third Ticker
       const hudAlpha = clamp((t - 1.2) / 0.5);
       if (hudAlpha > 0) {
         ctx.save();
         ctx.globalAlpha = hudAlpha;
 
-        // Top red accent bar
         ctx.fillStyle = RED;
         ctx.fillRect(0, 0, W, 16);
 
-        // EN VIVO pill
         ctx.fillStyle = isLight ? "#FFFFFF" : "rgba(255, 59, 48, 0.16)";
         ctx.strokeStyle = RED;
         ctx.lineWidth = 2.5;
@@ -372,7 +513,6 @@
         ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
         ctx.fillText("NOA · ARGENTINA", W - 68, 122);
 
-        // Broadcast Lower-Third News Ticker
         const barY = H - 230;
         const barSlide = easeOutExpo(clamp((t - 1.6) / 0.55));
         ctx.translate(0, (1 - barSlide) * 140);
@@ -385,7 +525,6 @@
         ctx.font = '800 21px "Plus Jakarta Sans", sans-serif';
         ctx.fillText("✦ EDICIÓN DIGITAL IA", 90, barY - 23);
 
-        // Crisp Ink Lower-Third Bar for high-contrast broadcast feel
         ctx.fillStyle = INK;
         ctx.fillRect(0, barY, W, 94);
         ctx.fillStyle = RED;
@@ -413,7 +552,6 @@
         ctx.restore();
       }
 
-      // Clean broadcast loop fade
       if (t > 5.65) {
         const outP = clamp((t - 5.65) / 0.35);
         ctx.fillStyle = isLight ? `rgba(250, 249, 247, ${outP})` : `rgba(9, 10, 15, ${outP})`;
@@ -431,12 +569,19 @@
 
     replayBtn.addEventListener("click", () => {
       startTime = performance.now();
+      playBroadcastJingle();
+    });
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = soundEnabled ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
     });
 
     bgToggleBtn.addEventListener("click", () => {
       isLight = !isLight;
-      bgToggleBtn.textContent = isLight ? "Cambiar a Fondo Oscuro" : "Cambiar a Fondo Claro";
+      bgToggleBtn.textContent = isLight ? "Fondo Oscuro" : "Fondo Claro";
       startTime = performance.now();
+      playBroadcastJingle();
     });
 
     recordBtn.addEventListener("click", async () => {
@@ -446,17 +591,23 @@
         return;
       }
 
+      ensureAudio();
       isRecording = true;
       recordBtn.disabled = true;
-      recordBtn.textContent = "⏺ Grabando 6 segundos...";
-      statusEl.textContent = "Generando video vertical 1080×1920 a 60fps...";
+      recordBtn.textContent = "⏺ Grabando 6s con audio...";
+      statusEl.textContent = "Generando video vertical 1080×1920 a 60fps con sonido de noticiero...";
 
-      startTime = performance.now();
-      const stream = canvas.captureStream(60);
-      const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
-        ? "video/webm;codecs=vp9"
+      const videoStream = canvas.captureStream(60);
+      const tracks = [...videoStream.getVideoTracks()];
+      if (soundEnabled && audioDest) {
+        tracks.push(...audioDest.stream.getAudioTracks());
+      }
+      const combined = new MediaStream(tracks);
+
+      const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
+        ? "video/webm;codecs=vp9,opus"
         : "video/webm";
-      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 8_000_000 });
+      const recorder = new MediaRecorder(combined, { mimeType, videoBitsPerSecond: 8_000_000 });
       const chunks = [];
 
       recorder.ondataavailable = (e) => {
@@ -468,16 +619,18 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `salta-ia-historia-${isLight ? "claro" : "oscuro"}-1080x1920.webm`;
+        a.download = `salta-ia-historia-${isLight ? "claro" : "oscuro"}-con-audio-1080x1920.webm`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
         isRecording = false;
         recordBtn.disabled = false;
-        recordBtn.textContent = "⬇ Descargar Video Historia (1080×1920)";
-        statusEl.textContent = "¡Video descargado! Listo para subir a Historias, Reels o WhatsApp.";
+        recordBtn.textContent = "⬇ Descargar Video con Sonido (1080×1920)";
+        statusEl.textContent = "¡Video con sonido descargado! Listo para subir a Historias, Reels o WhatsApp.";
       };
 
+      startTime = performance.now();
       recorder.start();
+      playBroadcastJingle();
       setTimeout(() => recorder.stop(), DURATION);
     });
 
