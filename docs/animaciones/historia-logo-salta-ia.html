@@ -12,7 +12,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      background: #f1f2f5;
+      background: #eef0f3;
       color: #111318;
       min-height: 100vh;
       display: flex;
@@ -26,63 +26,27 @@
       position: relative;
       height: min(82vh, 840px);
       aspect-ratio: 9 / 16;
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 22px 60px rgba(17, 19, 24, 0.16), 0 0 0 1px rgba(17, 19, 24, 0.08);
+      box-shadow: 0 24px 64px rgba(17, 19, 24, 0.18), 0 0 0 1px rgba(17, 19, 24, 0.08);
       background: #ffffff;
     }
-    canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    canvas { width: 100%; height: 100%; display: block; }
+    .controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
     .btn {
-      border: 1px solid #d4d4d8;
-      background: #ffffff;
-      color: #111318;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      text-decoration: none;
+      border: 1px solid #d4d4d8; background: #ffffff; color: #111318;
+      font-family: inherit; font-size: 0.84rem; font-weight: 700;
+      padding: 10px 16px; border-radius: 999px; cursor: pointer; text-decoration: none;
       transition: all 0.18s;
     }
     .btn:hover { border-color: #ff3b30; color: #ff3b30; }
-    .btn-red {
-      background: linear-gradient(90deg, #ff3b30 0%, #f50538 100%);
-      border-color: transparent;
-      color: #ffffff;
-    }
-    .btn-red:hover { opacity: 0.92; color: #ffffff; transform: translateY(-1px); }
+    .btn-red { background: linear-gradient(90deg, #ff3b30 0%, #f50538 100%); border-color: transparent; color: #fff; }
+    .btn-red:hover { opacity: 0.92; color: #fff; transform: translateY(-1px); }
     .btn:disabled { opacity: 0.55; cursor: wait; }
-    .status {
-      font-size: 0.8rem;
-      color: #52525b;
-      min-height: 18px;
-      text-align: center;
-    }
-    body.clean-mode {
-      padding: 0;
-      background: #ffffff;
-    }
-    body.clean-mode .controls,
-    body.clean-mode .status {
-      display: none;
-    }
-    body.clean-mode .stage-wrap {
-      height: 100vh;
-      border-radius: 0;
-      box-shadow: none;
-    }
+    .status { font-size: 0.8rem; color: #52525b; min-height: 18px; text-align: center; max-width: 640px; }
+    body.clean-mode { padding: 0; background: #fff; }
+    body.clean-mode .controls, body.clean-mode .status { display: none; }
+    body.clean-mode .stage-wrap { height: 100vh; border-radius: 0; box-shadow: none; }
   </style>
 </head>
 <body>
@@ -91,18 +55,16 @@
   </div>
 
   <div class="controls">
-    <button class="btn" id="replay-btn" type="button">▶ Reproducir con Sonido (6s)</button>
+    <button class="btn" id="replay-btn" type="button">▶ Reproducir con Sonido (9s)</button>
     <button class="btn" id="sound-toggle-btn" type="button">🔊 Sonido: ON</button>
     <button class="btn" id="bg-toggle-btn" type="button">Fondo Oscuro</button>
-    <button class="btn btn-red" id="record-btn" type="button">⬇ Descargar Video con Sonido (1080×1920)</button>
+    <button class="btn btn-red" id="record-btn" type="button">⬇ Descargar Video con Sonido</button>
     <a class="btn" href="../">← Portal</a>
   </div>
-  <div class="status" id="status">Formato 9:16 (1080×1920 · 60fps · Fondo claro + audio noticiero). Haz clic en "Reproducir con Sonido" o "Descargar Video".</div>
+  <div class="status" id="status">Historia 9:16 · 1080×1920 · 60fps · 9 segundos con titulares reales de Salta IA y sonido de noticiero.</div>
 
   <script>
-    if (new URLSearchParams(location.search).get("clean") === "1") {
-      document.body.classList.add("clean-mode");
-    }
+    if (new URLSearchParams(location.search).get("clean") === "1") document.body.classList.add("clean-mode");
 
     const canvas = document.getElementById("stage");
     const ctx = canvas.getContext("2d");
@@ -112,183 +74,38 @@
     const recordBtn = document.getElementById("record-btn");
     const statusEl = document.getElementById("status");
 
-    const W = 1080;
-    const H = 1920;
-    const DURATION = 6000;
-
-    const RED = "#FF3B30";
-    const PULSE = "#F50538";
-    const CRIMSON = "#8C1919";
-    const INK = "#0E0F12";
+    const W = 1080, H = 1920, DURATION = 9000;
+    const RED = "#FF3B30", PULSE = "#F50538", CRIMSON = "#8C1919", INK = "#0E0F12";
+    const CX = W / 2;
 
     let isLight = true;
     let soundEnabled = true;
 
-    // =========================================================
-    // Broadcast TV News Audio Synthesizer (Web Audio API)
-    // =========================================================
-    let audioCtx = null;
-    let audioDest = null;
+    let headlines = [
+      { cat: "SALTA", text: "Salta celebrará el Día Nacional del Tango con música, poesía y danza" },
+      { cat: "TECNOLOGÍA E IA", text: "Startups salteñas desarrollan soluciones de IA para el agro y la energía solar" },
+      { cat: "DEPORTES", text: "Salta será sede de la primera competencia Hike & Fly de Argentina" },
+    ];
 
-    function ensureAudio() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContextClass();
-        audioDest = audioCtx.createMediaStreamDestination();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-    }
+    fetch("../data/noticias.json")
+      .then((r) => r.json())
+      .then((d) => {
+        const list = (d.noticias || []).slice(0, 3).map((n) => ({ cat: String(n.categoria).toUpperCase(), text: n.titulo }));
+        if (list.length === 3) headlines = list;
+      })
+      .catch(() => {});
 
-    function connectOut(node) {
-      node.connect(audioCtx.destination);
-      if (audioDest) node.connect(audioDest);
-    }
-
-    function playBroadcastJingle() {
-      if (!soundEnabled) return;
-      ensureAudio();
-
-      const now = audioCtx.currentTime + 0.03;
-
-      // Master gain with clean fade-out at 5.6s
-      const master = audioCtx.createGain();
-      master.gain.setValueAtTime(0.85, now);
-      master.gain.setValueAtTime(0.85, now + 5.2);
-      master.gain.exponentialRampToValueAtTime(0.001, now + 5.95);
-      connectOut(master);
-
-      // 1. Opening Broadcast Whoosh (0.0s -> 0.9s)
-      const noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 1.1, audioCtx.sampleRate);
-      const ch = noiseBuf.getChannelData(0);
-      for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = noiseBuf;
-
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.Q.value = 2.6;
-      filter.frequency.setValueAtTime(220, now);
-      filter.frequency.exponentialRampToValueAtTime(2400, now + 0.45);
-      filter.frequency.exponentialRampToValueAtTime(340, now + 0.95);
-
-      const whooshGain = audioCtx.createGain();
-      whooshGain.gain.setValueAtTime(0.001, now);
-      whooshGain.gain.linearRampToValueAtTime(0.42, now + 0.35);
-      whooshGain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
-
-      noise.connect(filter);
-      filter.connect(whooshGain);
-      whooshGain.connect(master);
-      noise.start(now);
-      noise.stop(now + 1.05);
-
-      // 2. Percussive Sub-Bass Hits for S · I · A lock-in (0.78s, 0.92s, 1.06s)
-      [0.78, 0.92, 1.06].forEach((offset, idx) => {
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = "triangle";
-        const startFreq = idx === 2 ? 150 : 115;
-        osc.frequency.setValueAtTime(startFreq, now + offset);
-        osc.frequency.exponentialRampToValueAtTime(42, now + offset + 0.22);
-
-        g.gain.setValueAtTime(idx === 2 ? 0.55 : 0.36, now + offset);
-        g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.28);
-
-        osc.connect(g);
-        g.connect(master);
-        osc.start(now + offset);
-        osc.stop(now + offset + 0.3);
-      });
-
-      // 3. Signature 4-Note TV News Broadcast Chime (D5 -> A5 -> G5 -> A5)
-      const notes = [
-        { time: 1.12, freq: 587.33, dur: 0.42, vol: 0.26 }, // D5
-        { time: 1.32, freq: 880.0, dur: 0.42, vol: 0.28 },  // A5
-        { time: 1.54, freq: 783.99, dur: 0.45, vol: 0.25 }, // G5
-        { time: 1.78, freq: 1174.66, dur: 1.25, vol: 0.3 }, // D6 hero resolve
-      ];
-
-      notes.forEach(({ time, freq, dur, vol }) => {
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-
-        osc1.type = "sine";
-        osc2.type = "triangle";
-        osc1.frequency.setValueAtTime(freq, now + time);
-        osc2.frequency.setValueAtTime(freq * 2, now + time);
-
-        const g2 = audioCtx.createGain();
-        g2.gain.value = 0.18;
-
-        g.gain.setValueAtTime(0.001, now + time);
-        g.gain.linearRampToValueAtTime(vol, now + time + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.001, now + time + dur);
-
-        osc1.connect(g);
-        osc2.connect(g2);
-        g2.connect(g);
-        g.connect(master);
-
-        osc1.start(now + time);
-        osc2.start(now + time);
-        osc1.stop(now + time + dur + 0.05);
-        osc2.stop(now + time + dur + 0.05);
-      });
-
-      // 4. Warm Broadcast Studio Pad Chord (D3 + A3 + F#4) from 1.75s -> 5.4s
-      [146.83, 220.0, 369.99].forEach((freq) => {
-        const osc = audioCtx.createOscillator();
-        const padFilter = audioCtx.createBiquadFilter();
-        const g = audioCtx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(freq, now + 1.75);
-        padFilter.type = "lowpass";
-        padFilter.frequency.setValueAtTime(650, now + 1.75);
-
-        g.gain.setValueAtTime(0.001, now + 1.75);
-        g.gain.linearRampToValueAtTime(0.065, now + 2.2);
-        g.gain.setValueAtTime(0.06, now + 4.8);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 5.6);
-
-        osc.connect(padFilter);
-        padFilter.connect(g);
-        g.connect(master);
-        osc.start(now + 1.75);
-        osc.stop(now + 5.65);
-      });
-
-      // 5. Crisp Newsroom Telemetry Pulse Ticks (120 BPM)
-      for (let step = 0; step < 8; step++) {
-        const tTick = 1.9 + step * 0.42;
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(step % 2 === 0 ? 1760 : 1320, now + tTick);
-        g.gain.setValueAtTime(0.045, now + tTick);
-        g.gain.exponentialRampToValueAtTime(0.001, now + tTick + 0.045);
-        osc.connect(g);
-        g.connect(master);
-        osc.start(now + tTick);
-        osc.stop(now + tTick + 0.05);
-      }
-    }
-
-    // =========================================================
-    // Visual Broadcast Motion Engine (60fps Canvas 1080x1920)
-    // =========================================================
-    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    // ---------- Easing & helpers ----------
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const seg = (t, a, b) => clamp((t - a) / (b - a));
+    const lerp = (a, b, p) => a + (b - a) * p;
     const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
-    const easeOutBack = (t) => {
-      const c1 = 1.70158;
-      const c3 = c1 + 1;
-      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-    };
+    const easeOutBack = (t) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
     const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const easeInCubic = (t) => t * t * t;
 
     function roundRect(x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
       ctx.beginPath();
       ctx.moveTo(x + r, y);
       ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -298,267 +115,657 @@
       ctx.closePath();
     }
 
-    function drawSIA(cx, cy, scale, sProg, iProg, aProg, sheenX) {
+    function wrap(text, maxW, maxLines) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const w of words) {
+        const test = line ? line + " " + w : w;
+        if (ctx.measureText(test).width > maxW && line) {
+          lines.push(line);
+          line = w;
+          if (lines.length === maxLines - 1) break;
+        } else line = test;
+      }
+      const used = lines.join(" ").split(/\s+/).filter(Boolean).length;
+      const rest = words.slice(used).join(" ");
+      if (rest) {
+        let last = rest;
+        while (ctx.measureText(last).width > maxW && last.length > 4) last = last.slice(0, -2);
+        if (last !== rest) last = last.trimEnd() + "…";
+        lines.push(last);
+      }
+      return lines.slice(0, maxLines);
+    }
+
+    // Seeded random for deterministic particles
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const NODES = Array.from({ length: 24 }, (_, i) => ({
+      a: (i / 24) * Math.PI * 2 + (rnd() - 0.5) * 0.35,
+      r: 370 + rnd() * 170,
+      ph: rnd() * Math.PI * 2,
+      s: 5 + rnd() * 6,
+    }));
+    const BURST = Array.from({ length: 36 }, () => ({ a: rnd() * Math.PI * 2, v: 500 + rnd() * 700, s: 4 + rnd() * 9 }));
+
+    const S_PATH = new Path2D(
+      "M58 14 H31 C20 14 14 20 14 30 C14 39 19.5 44.5 29.5 46.5 L44 49.4 C48.5 50.3 50.5 52 50.5 55.5 C50.5 59.5 47 61.5 41 61.5 H14 V74 H42 C55 74 63.5 67 63.5 55.5 C63.5 46 58 40 47 37.8 L33.5 35.1 C29.2 34.3 27.5 32.5 27.5 29.5 C27.5 26.5 30 25 35 25 H58 Z"
+    );
+
+    function letterS() { ctx.fill(S_PATH); }
+    function letterI() { roundRect(72, 14, 13.5, 60, 2); ctx.fill(); }
+    function letterA() {
+      ctx.beginPath();
+      ctx.moveTo(109, 14); ctx.lineTo(91, 74); ctx.lineTo(105.5, 74); ctx.lineTo(115, 39.5);
+      ctx.lineTo(124.5, 74); ctx.lineTo(139, 74); ctx.lineTo(121, 14); ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawMonogram(cx, cy, scale, t) {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.scale(scale, scale);
       ctx.translate(-76.5, -44);
 
-      const drawLetter = (prog, offsetX, offsetY, drawFn) => {
+      const letters = [
+        { fn: letterS, start: 1.08, dx: -70, dy: 0 },
+        { fn: letterI, start: 1.2, dx: 0, dy: -70 },
+        { fn: letterA, start: 1.32, dx: 70, dy: 0 },
+      ];
+
+      letters.forEach(({ fn, start, dx, dy }) => {
+        const prog = seg(t, start, start + 0.38);
         if (prog <= 0) return;
-        const p = easeOutBack(clamp(prog));
-        ctx.save();
-        ctx.globalAlpha = clamp(prog * 2);
-        ctx.translate(offsetX * (1 - p), offsetY * (1 - p));
-        drawFn();
-        ctx.restore();
-      };
-
-      drawLetter(sProg, -60, 0, () => {
-        ctx.fillStyle = "#FFFFFF";
-        const path = new Path2D(
-          "M58 14 H31 C20 14 14 20 14 30 C14 39 19.5 44.5 29.5 46.5 L44 49.4 C48.5 50.3 50.5 52 50.5 55.5 C50.5 59.5 47 61.5 41 61.5 H14 V74 H42 C55 74 63.5 67 63.5 55.5 C63.5 46 58 40 47 37.8 L33.5 35.1 C29.2 34.3 27.5 32.5 27.5 29.5 C27.5 26.5 30 25 35 25 H58 Z"
-        );
-        ctx.fill(path);
+        // motion-blur ghost trail
+        for (let k = 3; k >= 0; k--) {
+          const pk = clamp(prog - k * 0.07);
+          if (pk <= 0) continue;
+          const e = easeOutBack(pk);
+          ctx.save();
+          ctx.globalAlpha = k === 0 ? clamp(prog * 2.5) : 0.16 * (1 - prog);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.translate(dx * (1 - e), dy * (1 - e));
+          fn();
+          ctx.restore();
+        }
       });
 
-      drawLetter(iProg, 0, -55, () => {
-        ctx.fillStyle = "#FFFFFF";
-        roundRect(72, 14, 13.5, 60, 2);
-        ctx.fill();
-      });
-
-      drawLetter(aProg, 60, 0, () => {
-        ctx.fillStyle = "#FFFFFF";
+      // Signature dot on the A
+      const dotP = easeOutBack(seg(t, 1.62, 1.9));
+      if (dotP > 0) {
+        ctx.fillStyle = "#FFD5D2";
         ctx.beginPath();
-        ctx.moveTo(109, 14);
-        ctx.lineTo(91, 74);
-        ctx.lineTo(105.5, 74);
-        ctx.lineTo(115, 39.5);
-        ctx.lineTo(124.5, 74);
-        ctx.lineTo(139, 74);
-        ctx.lineTo(121, 14);
-        ctx.closePath();
+        ctx.arc(115, 65, 5.8 * dotP, 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.fillStyle = "#FFE4E4";
-        ctx.beginPath();
-        ctx.arc(115, 65, 5.8, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      if (sheenX > -30 && sheenX < 180) {
-        ctx.save();
-        ctx.globalCompositeOperation = "lighter";
-        const g = ctx.createLinearGradient(sheenX - 18, 0, sheenX + 18, 88);
-        g.addColorStop(0, "rgba(255,255,255,0)");
-        g.addColorStop(0.5, "rgba(255,255,255,0.45)");
-        g.addColorStop(1, "rgba(255,255,255,0)");
-        ctx.fillStyle = g;
-        ctx.fillRect(sheenX - 24, 10, 48, 70);
-        ctx.restore();
       }
 
       ctx.restore();
     }
 
+    // ---------- Main frame ----------
     function drawFrame(ms) {
       const t = (ms % DURATION) / 1000;
+      const bg = isLight ? "#FAF9F7" : "#090A0F";
+      const fg = isLight ? INK : "#FFFFFF";
+      const muted = isLight ? "#52525B" : "rgba(255,255,255,0.7)";
 
-      ctx.fillStyle = isLight ? "#FAF9F7" : "#090A0F";
-      ctx.fillRect(0, 0, W, H);
+      // Outro progress & logo position
+      const outro = easeInOutCubic(seg(t, 7.4, 8.1));
+      const logoY = lerp(680, 800, outro);
 
-      const bgGlow = ctx.createRadialGradient(W / 2, H * 0.44, 60, W / 2, H * 0.44, 880);
-      if (isLight) {
-        bgGlow.addColorStop(0, "rgba(255, 59, 48, 0.12)");
-        bgGlow.addColorStop(0.55, "rgba(255, 59, 48, 0.04)");
-        bgGlow.addColorStop(1, "rgba(255, 255, 255, 0)");
-      } else {
-        bgGlow.addColorStop(0, "rgba(255, 59, 48, 0.28)");
-        bgGlow.addColorStop(0.45, "rgba(140, 25, 25, 0.16)");
-        bgGlow.addColorStop(1, "rgba(9, 10, 15, 0)");
-      }
-      ctx.fillStyle = bgGlow;
-      ctx.fillRect(0, 0, W, H);
+      // Camera shake on impacts
+      const impact = (at, dur, amp) => (t >= at && t <= at + dur ? amp * Math.pow(1 - (t - at) / dur, 2) : 0);
+      const shake = impact(0.92, 0.38, 16) + impact(1.32, 0.22, 7);
+      const sx = Math.sin(t * 93) * shake;
+      const sy = Math.cos(t * 71) * shake;
 
       ctx.save();
-      ctx.strokeStyle = isLight ? "rgba(14, 15, 18, 0.05)" : "rgba(255, 255, 255, 0.045)";
-      ctx.lineWidth = 1.5;
-      for (let x = 0; x <= W; x += 90) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-      }
-      for (let y = 0; y <= H; y += 90) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.translate(sx, sy);
 
-      const radarAlpha = clamp((t - 0.5) * 1.2, 0, isLight ? 0.18 : 0.24);
-      ctx.strokeStyle = `rgba(255, 59, 48, ${radarAlpha})`;
-      ctx.lineWidth = 3;
-      for (let r = 0; r < 3; r++) {
-        const radius = 260 + r * 115 + Math.sin(t * 2 + r) * 8;
-        ctx.beginPath();
-        ctx.arc(W / 2, H * 0.44, radius, t * (0.5 + r * 0.2), t * (0.5 + r * 0.2) + Math.PI * 1.15);
-        ctx.stroke();
-      }
+      // Background glow
+      const glow = ctx.createRadialGradient(CX, logoY, 40, CX, logoY, 900);
+      glow.addColorStop(0, isLight ? "rgba(255,59,48,0.13)" : "rgba(255,59,48,0.3)");
+      glow.addColorStop(0.55, isLight ? "rgba(255,59,48,0.035)" : "rgba(140,25,25,0.14)");
+      glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(-40, -40, W + 80, H + 80);
+
+      // Newsroom grid with slow parallax drift
+      ctx.save();
+      ctx.strokeStyle = isLight ? "rgba(14,15,18,0.05)" : "rgba(255,255,255,0.045)";
+      ctx.lineWidth = 1.5;
+      const drift = (t * 14) % 90;
+      for (let x = -90; x <= W + 90; x += 90) { ctx.beginPath(); ctx.moveTo(x + drift, -40); ctx.lineTo(x + drift, H + 40); ctx.stroke(); }
+      for (let y = -90; y <= H + 90; y += 90) { ctx.beginPath(); ctx.moveTo(-40, y + drift); ctx.lineTo(W + 40, y + drift); ctx.stroke(); }
       ctx.restore();
 
-      if (t < 1.25) {
-        const p = easeInOutCubic(clamp(t / 0.95));
-        const shift = -W + p * (W * 2.5);
+      // Rotating radar arcs
+      const radarA = seg(t, 1.0, 1.8) * (isLight ? 0.2 : 0.26) * (1 - outro * 0.5);
+      if (radarA > 0) {
         ctx.save();
-        ctx.transform(1, 0, -0.35, 1, shift, 0);
-        const stripeGrad = ctx.createLinearGradient(0, 0, 420, 0);
-        stripeGrad.addColorStop(0, CRIMSON);
-        stripeGrad.addColorStop(0.55, RED);
-        stripeGrad.addColorStop(1, PULSE);
-        ctx.fillStyle = stripeGrad;
-        ctx.fillRect(0, 0, 380, H);
-        ctx.fillStyle = isLight ? INK : "#FFFFFF";
-        ctx.fillRect(405, 0, 26, H);
+        ctx.lineWidth = 3;
+        for (let r = 0; r < 3; r++) {
+          ctx.strokeStyle = `rgba(255,59,48,${radarA * (1 - r * 0.22)})`;
+          const radius = 300 + r * 120;
+          const st = t * (0.55 + r * 0.25) * (r % 2 ? -1 : 1);
+          ctx.beginPath();
+          ctx.arc(CX, logoY, radius, st, st + Math.PI * 1.2);
+          ctx.stroke();
+        }
         ctx.restore();
       }
 
-      if (t > 0.95 && t < 2.3) {
-        const rp = clamp((t - 0.95) / 1.2);
-        const rad = 120 + easeOutExpo(rp) * 520;
+      // AI neural network nodes around the logo
+      const netA = seg(t, 1.6, 2.3) * (1 - outro * 0.6);
+      if (netA > 0) {
+        const pts = NODES.map((n, i) => {
+          const p = seg(t, 1.6 + i * 0.025, 2.1 + i * 0.025);
+          return {
+            x: CX + Math.cos(n.a) * n.r + Math.sin(t * 0.9 + n.ph) * 14,
+            y: logoY + Math.sin(n.a) * n.r * 1.05 + Math.cos(t * 0.8 + n.ph) * 14,
+            p, s: n.s, ph: n.ph,
+          };
+        });
         ctx.save();
-        ctx.strokeStyle = `rgba(255, 59, 48, ${(1 - rp) * 0.65})`;
-        ctx.lineWidth = 8 * (1 - rp) + 1;
-        ctx.beginPath();
-        ctx.arc(W / 2, H * 0.44, rad, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.lineWidth = 2;
+        pts.forEach((a, i) => {
+          [1, 3].forEach((off) => {
+            const b = pts[(i + off) % pts.length];
+            const al = Math.min(a.p, b.p) * netA * 0.32;
+            if (al <= 0) return;
+            ctx.strokeStyle = `rgba(255,59,48,${al})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            if (off === 1) {
+              const k = (t * 0.7 + a.ph) % 1;
+              ctx.fillStyle = `rgba(255,59,48,${al * 2.4})`;
+              ctx.beginPath(); ctx.arc(lerp(a.x, b.x, k), lerp(a.y, b.y, k), 4, 0, Math.PI * 2); ctx.fill();
+            }
+          });
+        });
+        pts.forEach((a, i) => {
+          if (a.p <= 0) return;
+          ctx.fillStyle = i % 4 === 0 ? (isLight ? `rgba(14,15,18,${netA * 0.75})` : `rgba(255,255,255,${netA * 0.8})`) : `rgba(255,59,48,${netA * 0.9})`;
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.s * easeOutBack(a.p), 0, Math.PI * 2); ctx.fill();
+        });
         ctx.restore();
       }
 
-      const boxProg = easeOutExpo(clamp((t - 0.55) / 0.55));
-      if (boxProg > 0) {
-        const bw = 640 * boxProg;
-        const bh = 310;
-        const bx = (W - bw) / 2;
-        const by = H * 0.44 - bh / 2;
-
+      // Impact shockwaves + particle burst
+      [0.92, 1.32].forEach((at, idx) => {
+        const rp = seg(t, at, at + 1.1);
+        if (rp <= 0 || rp >= 1) return;
         ctx.save();
-        ctx.shadowColor = isLight ? "rgba(255, 59, 48, 0.34)" : "rgba(255, 59, 48, 0.48)";
-        ctx.shadowBlur = 46;
-        ctx.shadowOffsetY = 18;
-        const cardGrad = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
-        cardGrad.addColorStop(0, RED);
-        cardGrad.addColorStop(0.65, PULSE);
-        cardGrad.addColorStop(1, CRIMSON);
-        ctx.fillStyle = cardGrad;
-        roundRect(bx, by, bw, bh, 34);
+        ctx.strokeStyle = `rgba(255,59,48,${(1 - rp) * (idx ? 0.45 : 0.75)})`;
+        ctx.lineWidth = 10 * (1 - rp) + 1;
+        ctx.beginPath(); ctx.arc(CX, logoY, 140 + easeOutExpo(rp) * (idx ? 420 : 620), 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      });
+      const bp = seg(t, 0.92, 1.9);
+      if (bp > 0 && bp < 1) {
+        ctx.save();
+        BURST.forEach((p, i) => {
+          const d = easeOutExpo(bp) * p.v * 0.7;
+          ctx.fillStyle = i % 3 === 0 ? `rgba(14,15,18,${(1 - bp) * (isLight ? 0.7 : 0)})` : `rgba(255,59,48,${1 - bp})`;
+          if (!isLight && i % 3 === 0) ctx.fillStyle = `rgba(255,255,255,${1 - bp})`;
+          ctx.beginPath();
+          ctx.arc(CX + Math.cos(p.a) * d, logoY + Math.sin(p.a) * d, p.s * (1 - bp * 0.6), 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      // Red logo card (elastic pop + breathing)
+      const cardP = easeOutBack(seg(t, 0.94, 1.42));
+      if (cardP > 0) {
+        const breathe = t > 2 ? 1 + Math.sin(t * 2.6) * 0.008 : 1;
+        const s = cardP * breathe * lerp(1, 0.92, outro);
+        const cw = 620, ch = 300;
+        ctx.save();
+        ctx.translate(CX, logoY);
+        ctx.scale(s, s);
+        ctx.shadowColor = isLight ? "rgba(255,59,48,0.38)" : "rgba(255,59,48,0.55)";
+        ctx.shadowBlur = 60;
+        ctx.shadowOffsetY = 22;
+        const g = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
+        g.addColorStop(0, RED); g.addColorStop(0.62, PULSE); g.addColorStop(1, CRIMSON);
+        ctx.fillStyle = g;
+        roundRect(-cw / 2, -ch / 2, cw, ch, 38);
         ctx.fill();
+        ctx.shadowColor = "transparent";
+
+        // Inner highlight
+        ctx.strokeStyle = "rgba(255,255,255,0.3)";
+        ctx.lineWidth = 2;
+        roundRect(-cw / 2 + 3, -ch / 2 + 3, cw - 6, ch - 6, 35);
+        ctx.stroke();
+
+        // Light sweep across card (clipped)
+        [[2.35, 3.2], [6.6, 7.3]].forEach(([a, b]) => {
+          const sp = seg(t, a, b);
+          if (sp <= 0 || sp >= 1) return;
+          ctx.save();
+          roundRect(-cw / 2, -ch / 2, cw, ch, 38);
+          ctx.clip();
+          const x = lerp(-cw, cw, easeInOutCubic(sp));
+          ctx.transform(1, 0, -0.4, 1, 0, 0);
+          const lg = ctx.createLinearGradient(x - 90, 0, x + 90, 0);
+          lg.addColorStop(0, "rgba(255,255,255,0)");
+          lg.addColorStop(0.5, "rgba(255,255,255,0.42)");
+          lg.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = lg;
+          ctx.fillRect(x - 120, -ch, 240, ch * 2);
+          ctx.restore();
+        });
+        ctx.restore();
+
+        drawMonogram(CX, logoY, 3.45 * lerp(1, 0.92, outro) * breathe, t);
+      }
+
+      // Wordmark "SALTA IA" with per-letter stagger
+      const wordY = logoY + 250;
+      const word = "SALTA IA";
+      ctx.save();
+      ctx.font = '800 96px "Plus Jakarta Sans", sans-serif';
+      ctx.textBaseline = "middle";
+      const spacing = 10;
+      const widths = [...word].map((c) => ctx.measureText(c).width);
+      const total = widths.reduce((a, b) => a + b, 0) + spacing * (word.length - 1);
+      let x = CX - total / 2;
+      [...word].forEach((c, i) => {
+        const p = easeOutExpo(seg(t, 1.75 + i * 0.05, 2.25 + i * 0.05));
+        if (p > 0) {
+          ctx.globalAlpha = p;
+          ctx.fillStyle = i >= 6 ? RED : fg;
+          ctx.fillText(c, x, wordY + (1 - p) * 60);
+        }
+        x += widths[i] + spacing;
+      });
+      ctx.restore();
+
+      // Underline rule
+      const ruleW = 260 * easeOutExpo(seg(t, 2.1, 2.6));
+      if (ruleW > 1) {
+        ctx.fillStyle = RED;
+        roundRect(CX - ruleW / 2, wordY + 64, ruleW, 9, 4.5);
+        ctx.fill();
+      }
+
+      // Slogan words pop: INFORMAR. ANALIZAR. CONECTAR.
+      const sloganA = 1 - seg(t, 7.3, 7.7);
+      if (sloganA > 0) {
+        ctx.save();
+        ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
+        ctx.textBaseline = "middle";
+        const words = ["INFORMAR.", "ANALIZAR.", "CONECTAR."];
+        const gap = 28;
+        const ws = words.map((w) => ctx.measureText(w).width);
+        const tw = ws.reduce((a, b) => a + b, 0) + gap * 2;
+        let sx2 = CX - tw / 2;
+        words.forEach((w, i) => {
+          const p = seg(t, 2.7 + i * 0.3, 3.0 + i * 0.3);
+          if (p > 0) {
+            const sc = lerp(0.55, 1, easeOutBack(p));
+            ctx.save();
+            ctx.globalAlpha = clamp(p * 2) * sloganA;
+            ctx.translate(sx2 + ws[i] / 2, wordY + 140);
+            ctx.scale(sc, sc);
+            ctx.fillStyle = i === 2 ? RED : muted;
+            ctx.textAlign = "center";
+            ctx.fillText(w, 0, 0);
+            ctx.restore();
+          }
+          sx2 += ws[i] + gap;
+        });
         ctx.restore();
       }
 
-      const sProg = clamp((t - 0.78) / 0.42);
-      const iProg = clamp((t - 0.92) / 0.42);
-      const aProg = clamp((t - 1.06) / 0.42);
-      const sheenX = t > 2.2 && t < 3.4 ? -30 + ((t - 2.2) / 1.2) * 210 : -100;
-      drawSIA(W / 2, H * 0.44, 3.45, sProg, iProg, aProg, sheenX);
-
-      const titleProg = easeOutExpo(clamp((t - 1.45) / 0.55));
-      if (titleProg > 0) {
+      // Headline card: ÚLTIMO MOMENTO cycling real headlines
+      const cardIn = easeOutExpo(seg(t, 3.7, 4.2));
+      const cardOut = easeInCubic(seg(t, 7.3, 7.75));
+      if (cardIn > 0 && cardOut < 1) {
+        const hx = 68, hw = W - 136, hy = 1290 + (1 - cardIn) * 120 + cardOut * 160, hh = 270;
         ctx.save();
-        ctx.globalAlpha = titleProg;
-        const ty = H * 0.44 + 235 + (1 - titleProg) * 34;
+        ctx.globalAlpha = cardIn * (1 - cardOut);
+        ctx.shadowColor = isLight ? "rgba(14,15,18,0.12)" : "rgba(0,0,0,0.5)";
+        ctx.shadowBlur = 40;
+        ctx.shadowOffsetY = 14;
+        ctx.fillStyle = isLight ? "#FFFFFF" : "#161922";
+        roundRect(hx, hy, hw, hh, 24);
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.fillStyle = RED;
+        roundRect(hx, hy, 12, hh, 6);
+        ctx.fill();
+
+        // Tag pill
+        ctx.fillStyle = RED;
+        roundRect(hx + 40, hy - 26, 300, 52, 26);
+        ctx.fill();
+        const blink = 0.5 + 0.5 * Math.abs(Math.sin(t * 5));
+        ctx.fillStyle = `rgba(255,255,255,${blink})`;
+        ctx.beginPath(); ctx.arc(hx + 72, hy, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "left";
+        ctx.fillText("ÚLTIMO MOMENTO", hx + 92, hy + 1);
+
+        // Cycling headline with clip wipe
+        const local = Math.max(0, t - 4.0);
+        const idx = Math.min(2, Math.floor(local / 1.1));
+        const lp = local - idx * 1.1;
+        const enter = easeOutExpo(clamp(lp / 0.45));
+        const exit = idx < 2 ? easeInCubic(clamp((lp - 0.9) / 0.2)) : 0;
+        const h = headlines[idx];
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(hx + 30, hy + 40, hw - 60, hh - 70);
+        ctx.clip();
+        const off = (1 - enter) * 70 - exit * 70;
+        ctx.globalAlpha = (1 - exit) * cardIn * (1 - cardOut);
+        ctx.fillStyle = RED;
+        ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+        ctx.textBaseline = "top";
+        ctx.fillText(h.cat, hx + 44, hy + 52 + off);
+        ctx.fillStyle = fg;
+        ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
+        wrap(h.text, hw - 90, 3).forEach((line, i) => ctx.fillText(line, hx + 44, hy + 90 + i * 54 + off));
+        ctx.restore();
+
+        // Progress bar per headline
+        const pb = clamp(lp / 1.1);
+        ctx.fillStyle = isLight ? "rgba(14,15,18,0.08)" : "rgba(255,255,255,0.1)";
+        roundRect(hx + 44, hy + hh - 24, hw - 88, 6, 3);
+        ctx.fill();
+        ctx.fillStyle = RED;
+        roundRect(hx + 44, hy + hh - 24, (hw - 88) * pb, 6, 3);
+        ctx.fill();
+
+        // Index dots
+        for (let d = 0; d < 3; d++) {
+          ctx.fillStyle = d === idx ? RED : isLight ? "rgba(14,15,18,0.18)" : "rgba(255,255,255,0.25)";
+          ctx.beginPath(); ctx.arc(hx + hw - 90 + d * 22, hy, 6, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Outro CTA
+      const ctaP = easeOutExpo(seg(t, 7.8, 8.35));
+      if (ctaP > 0) {
+        ctx.save();
+        ctx.globalAlpha = ctaP;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = '800 86px "Plus Jakarta Sans", sans-serif';
-        ctx.fillStyle = isLight ? INK : "#FFFFFF";
-        ctx.fillText("SALTA IA", W / 2, ty);
-
-        const lineW = 240 * easeOutExpo(clamp((t - 1.7) / 0.45));
+        const cy = 1270 + (1 - ctaP) * 40;
+        ctx.fillStyle = muted;
+        ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("SEGUINOS EN REDES", CX, cy);
         ctx.fillStyle = RED;
-        roundRect((W - lineW) / 2, ty + 58, lineW, 8, 4);
-        ctx.fill();
-
-        const subProg = clamp((t - 1.9) / 0.5);
-        ctx.globalAlpha = subProg;
-        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
-        ctx.fillStyle = isLight ? "#52525B" : "rgba(255, 255, 255, 0.85)";
-        ctx.fillText("NOTICIAS REALES  ·  IMPACTO REAL", W / 2, ty + 116);
+        ctx.font = '800 82px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("@salta.ia", CX, cy + 82);
+        ctx.fillStyle = fg;
+        ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("terrenosensalta.github.io/sia", CX, cy + 160);
         ctx.restore();
       }
 
-      const hudAlpha = clamp((t - 1.2) / 0.5);
-      if (hudAlpha > 0) {
+      ctx.restore(); // end camera shake
+
+      // ---------- HUD (not shaken) ----------
+      const hud = seg(t, 1.5, 2.0);
+      if (hud > 0) {
         ctx.save();
-        ctx.globalAlpha = hudAlpha;
-
+        ctx.globalAlpha = hud;
         ctx.fillStyle = RED;
-        ctx.fillRect(0, 0, W, 16);
+        ctx.fillRect(0, 0, W * easeOutExpo(hud), 16);
 
-        ctx.fillStyle = isLight ? "#FFFFFF" : "rgba(255, 59, 48, 0.16)";
+        // EN VIVO pill
+        ctx.fillStyle = isLight ? "#FFFFFF" : "rgba(255,59,48,0.14)";
         ctx.strokeStyle = RED;
         ctx.lineWidth = 2.5;
-        roundRect(68, 92, 274, 58, 999);
-        ctx.fill();
-        ctx.stroke();
-
-        const blink = 0.45 + 0.55 * Math.abs(Math.sin(t * 4.5));
-        ctx.fillStyle = `rgba(255, 59, 48, ${blink})`;
-        ctx.beginPath();
-        ctx.arc(106, 121, 10, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = isLight ? INK : "#FFFFFF";
+        roundRect(68, 88, 280, 60, 30);
+        ctx.fill(); ctx.stroke();
+        const blink = 0.4 + 0.6 * Math.abs(Math.sin(t * 4.5));
+        ctx.fillStyle = `rgba(255,59,48,${blink})`;
+        ctx.beginPath(); ctx.arc(106, 118, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = fg;
         ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.fillText("EN VIVO · SALTA", 130, 122);
+        ctx.fillText("EN VIVO · SALTA", 130, 119);
 
+        // Live clock
+        const now = new Date();
+        const hhmm = now.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false });
+        const colon = Math.floor(t * 2) % 2 === 0;
         ctx.textAlign = "right";
-        ctx.fillStyle = isLight ? "#52525B" : "rgba(255,255,255,0.62)";
-        ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("NOA · ARGENTINA", W - 68, 122);
-
-        const barY = H - 230;
-        const barSlide = easeOutExpo(clamp((t - 1.6) / 0.55));
-        ctx.translate(0, (1 - barSlide) * 140);
-
-        ctx.fillStyle = RED;
-        roundRect(68, barY - 48, 294, 48, 8);
-        ctx.fill();
-        ctx.fillStyle = "#FFFFFF";
-        ctx.textAlign = "left";
-        ctx.font = '800 21px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("✦ EDICIÓN DIGITAL IA", 90, barY - 23);
-
-        ctx.fillStyle = INK;
-        ctx.fillRect(0, barY, W, 94);
-        ctx.fillStyle = RED;
-        ctx.fillRect(0, barY, 14, 94);
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(36, barY, W - 72, 94);
-        ctx.clip();
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
-        const tickerText =
-          "INFORMAR. ANALIZAR. CONECTAR.   ✦   ACTUALIDAD DE SALTA Y EL NORTE ARGENTINO EN TIEMPO REAL   ✦   @SALTA.IA   ✦   ";
-        const textW = ctx.measureText(tickerText).width;
-        const scrollX = -((t * 170) % textW);
-        ctx.fillText(tickerText, 36 + scrollX, barY + 48);
-        ctx.fillText(tickerText, 36 + scrollX + textW, barY + 48);
-        ctx.restore();
-
-        ctx.fillStyle = isLight ? "#52525B" : "rgba(255,255,255,0.68)";
-        ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = "center";
-        ctx.fillText("terrenosensalta.github.io/sia  ·  @salta.ia", W / 2, H - 72);
-
+        ctx.fillStyle = fg;
+        ctx.font = '800 40px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(colon ? hhmm : hhmm.replace(":", " "), W - 68, 108);
+        ctx.fillStyle = muted;
+        ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("NOA · ARGENTINA", W - 68, 144);
         ctx.restore();
       }
 
-      if (t > 5.65) {
-        const outP = clamp((t - 5.65) / 0.35);
-        ctx.fillStyle = isLight ? `rgba(250, 249, 247, ${outP})` : `rgba(9, 10, 15, ${outP})`;
+      // Lower-third ticker
+      const bar = easeOutExpo(seg(t, 2.0, 2.55));
+      if (bar > 0) {
+        const barY = H - 230 + (1 - bar) * 160;
+        ctx.save();
+        ctx.fillStyle = RED;
+        roundRect(68, barY - 48, 300, 48, 8);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = '800 21px "Plus Jakarta Sans", sans-serif';
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "left";
+        ctx.fillText("✦ EDICIÓN DIGITAL IA", 90, barY - 23);
+
+        ctx.fillStyle = INK;
+        ctx.fillRect(0, barY, W, 96);
+        ctx.fillStyle = RED;
+        ctx.fillRect(0, barY, 14, 96);
+
+        ctx.beginPath();
+        ctx.rect(36, barY, W - 72, 96);
+        ctx.clip();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
+        const tickerText = "INFORMAR. ANALIZAR. CONECTAR.   ✦   " + headlines.map((h) => h.text.toUpperCase()).join("   ✦   ") + "   ✦   @SALTA.IA   ✦   ";
+        const tw = ctx.measureText(tickerText).width;
+        const scrollX = -((t * 190) % tw);
+        ctx.fillText(tickerText, 36 + scrollX, barY + 49);
+        ctx.fillText(tickerText, 36 + scrollX + tw, barY + 49);
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = bar;
+        ctx.fillStyle = muted;
+        ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("terrenosensalta.github.io/sia  ·  @salta.ia", CX, H - 72);
+        ctx.restore();
+      }
+
+      // ---------- Opening broadcast transition (on top) ----------
+      if (t < 1.6) {
+        const colors = [INK, CRIMSON, RED];
+        colors.forEach((col, i) => {
+          const pIn = easeInOutCubic(seg(t, 0.04 + i * 0.09, 0.55 + i * 0.09));
+          const pOut = easeInOutCubic(seg(t, 0.9 + i * 0.07, 1.35 + i * 0.07));
+          if (pIn <= 0 || pOut >= 1) return;
+          const left = lerp(-W * 1.9, -260, pIn) + pOut * W * 2.1;
+          ctx.save();
+          ctx.transform(1, 0, -0.32, 1, 0, 0);
+          ctx.fillStyle = col;
+          ctx.fillRect(left, -20, W * 1.6, H + 40);
+          ctx.fillStyle = "rgba(255,255,255,0.9)";
+          ctx.fillRect(left + W * 1.6, -20, 18, H + 40);
+          ctx.restore();
+        });
+
+        // Flash title while screen is covered
+        const ft = seg(t, 0.55, 0.7) * (1 - seg(t, 0.86, 0.98));
+        if (ft > 0) {
+          ctx.save();
+          ctx.globalAlpha = ft;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = '800 150px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText("NOTICIAS", CX + (t - 0.75) * 260, H / 2 - 40);
+          ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = "rgba(255,255,255,0.85)";
+          ctx.fillText("SALTA  ·  NOA  ·  ARGENTINA", CX - (t - 0.75) * 200, H / 2 + 70);
+          ctx.restore();
+        }
+
+        // White impact flash
+        const fl = seg(t, 0.9, 0.93) * (1 - seg(t, 0.93, 1.15));
+        if (fl > 0) {
+          ctx.fillStyle = `rgba(255,255,255,${fl * 0.85})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+      }
+
+      // Final loop fade
+      if (t > 8.6) {
+        const f = seg(t, 8.6, 9.0);
+        ctx.fillStyle = isLight ? `rgba(250,249,247,${f})` : `rgba(9,10,15,${f})`;
         ctx.fillRect(0, 0, W, H);
       }
     }
 
+    // ---------- Broadcast audio (Web Audio API) ----------
+    let audioCtx = null, audioDest = null;
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        audioDest = audioCtx.createMediaStreamDestination();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function noiseBuffer(sec) {
+      const b = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * sec), audioCtx.sampleRate);
+      const d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      return b;
+    }
+
+    function tone(master, at, freq, dur, vol, type = "sine", freqEnd = null) {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, at);
+      if (freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd, at + dur);
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.linearRampToValueAtTime(vol, at + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      o.connect(g); g.connect(master);
+      o.start(at); o.stop(at + dur + 0.05);
+    }
+
+    function noiseHit(master, at, dur, vol, type, f1, f2) {
+      const n = audioCtx.createBufferSource();
+      n.buffer = noiseBuffer(dur + 0.1);
+      const f = audioCtx.createBiquadFilter();
+      f.type = type;
+      f.Q.value = 1.8;
+      f.frequency.setValueAtTime(f1, at);
+      if (f2) f.frequency.exponentialRampToValueAtTime(f2, at + dur);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.linearRampToValueAtTime(vol, at + dur * 0.6);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      n.connect(f); f.connect(g); g.connect(master);
+      n.start(at); n.stop(at + dur + 0.05);
+    }
+
+    function playBroadcast() {
+      if (!soundEnabled) return;
+      ensureAudio();
+      const n0 = audioCtx.currentTime + 0.04;
+
+      const comp = audioCtx.createDynamicsCompressor();
+      comp.threshold.value = -14; comp.ratio.value = 4;
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.9, n0);
+      master.gain.setValueAtTime(0.9, n0 + 8.5);
+      master.gain.exponentialRampToValueAtTime(0.0001, n0 + 8.98);
+      master.connect(comp);
+      comp.connect(audioCtx.destination);
+      comp.connect(audioDest);
+
+      // Riser into impact
+      noiseHit(master, n0, 0.9, 0.4, "bandpass", 180, 3200);
+      tone(master, n0 + 0.1, 90, 0.8, 0.12, "sawtooth", 520);
+
+      // Impact (0.92s): sub boom + crash
+      tone(master, n0 + 0.92, 130, 0.75, 0.9, "sine", 32);
+      noiseHit(master, n0 + 0.92, 0.5, 0.35, "lowpass", 5000, 400);
+
+      // S · I · A hits
+      [1.08, 1.2, 1.32].forEach((d, i) => tone(master, n0 + d + 0.15, i === 2 ? 170 : 125, 0.28, i === 2 ? 0.55 : 0.38, "triangle", 45));
+
+      // Signature chime D5 A5 G5 D6
+      [[1.5, 587.33, 0.4], [1.66, 880, 0.4], [1.84, 783.99, 0.45], [2.04, 1174.66, 1.4]].forEach(([d, f, dur]) => {
+        tone(master, n0 + d, f, dur, 0.24, "sine");
+        tone(master, n0 + d, f * 2, dur * 0.7, 0.05, "triangle");
+      });
+
+      // Studio pad D major
+      [146.83, 220, 293.66, 369.99].forEach((f) => {
+        const o = audioCtx.createOscillator();
+        const lp = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        o.type = "sawtooth";
+        o.frequency.value = f;
+        o.detune.value = (Math.random() - 0.5) * 12;
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(500, n0 + 2);
+        lp.frequency.linearRampToValueAtTime(900, n0 + 6);
+        g.gain.setValueAtTime(0.0001, n0 + 2);
+        g.gain.linearRampToValueAtTime(0.05, n0 + 2.6);
+        g.gain.setValueAtTime(0.05, n0 + 8.2);
+        g.gain.exponentialRampToValueAtTime(0.0001, n0 + 8.9);
+        o.connect(lp); lp.connect(g); g.connect(master);
+        o.start(n0 + 2); o.stop(n0 + 9);
+      });
+
+      // Slogan pops
+      [2.7, 3.0, 3.3].forEach((d, i) => tone(master, n0 + d, [659.25, 783.99, 987.77][i], 0.18, 0.16, "square"));
+
+      // News bed: kick + hats from 3.7s
+      for (let b = 0; b < 8; b++) {
+        const at = n0 + 3.7 + b * 0.5;
+        tone(master, at, 115, 0.18, 0.4, "sine", 45);
+        noiseHit(master, at + 0.25, 0.05, 0.06, "highpass", 7000);
+      }
+
+      // Headline change blips
+      [4.0, 5.1, 6.2].forEach((d) => {
+        noiseHit(master, n0 + d, 0.22, 0.12, "highpass", 2000, 6000);
+        tone(master, n0 + d + 0.05, 1567.98, 0.25, 0.1, "sine");
+      });
+
+      // Telemetry ticks
+      for (let k = 0; k < 18; k++) tone(master, n0 + 2.2 + k * 0.28, k % 2 ? 1320 : 1760, 0.04, 0.03, "sine");
+
+      // Outro whoosh + resolve arpeggio
+      noiseHit(master, n0 + 7.25, 0.55, 0.25, "bandpass", 3000, 300);
+      [[7.85, 587.33], [7.95, 739.99], [8.05, 880], [8.15, 1174.66]].forEach(([d, f]) => tone(master, n0 + d, f, 0.9, 0.18, "sine"));
+      tone(master, n0 + 7.85, 73.42, 1.0, 0.35, "sine");
+    }
+
+    // ---------- Loop & controls ----------
     let startTime = performance.now();
     let isRecording = false;
 
@@ -567,10 +774,12 @@
       requestAnimationFrame(loop);
     }
 
-    replayBtn.addEventListener("click", () => {
+    function restart(withSound) {
       startTime = performance.now();
-      playBroadcastJingle();
-    });
+      if (withSound) playBroadcast();
+    }
+
+    replayBtn.addEventListener("click", () => restart(true));
 
     soundToggleBtn.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
@@ -580,58 +789,54 @@
     bgToggleBtn.addEventListener("click", () => {
       isLight = !isLight;
       bgToggleBtn.textContent = isLight ? "Fondo Oscuro" : "Fondo Claro";
-      startTime = performance.now();
-      playBroadcastJingle();
+      restart(true);
     });
 
-    recordBtn.addEventListener("click", async () => {
+    function pickMime() {
+      const options = [
+        ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "mp4"],
+        ["video/mp4", "mp4"],
+        ["video/webm;codecs=vp9,opus", "webm"],
+        ["video/webm", "webm"],
+      ];
+      for (const [m, ext] of options) if (MediaRecorder.isTypeSupported(m)) return { mime: m, ext };
+      return { mime: "", ext: "webm" };
+    }
+
+    recordBtn.addEventListener("click", () => {
       if (isRecording) return;
       if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
-        statusEl.textContent = "Tu navegador no soporta grabación directa. Usá ?clean=1 para grabar pantalla.";
+        statusEl.textContent = "Tu navegador no soporta grabación directa. Usá ?clean=1 y grabá la pantalla.";
         return;
       }
-
       ensureAudio();
       isRecording = true;
       recordBtn.disabled = true;
-      recordBtn.textContent = "⏺ Grabando 6s con audio...";
-      statusEl.textContent = "Generando video vertical 1080×1920 a 60fps con sonido de noticiero...";
+      recordBtn.textContent = "⏺ Grabando 9s...";
+      statusEl.textContent = "Generando video 1080×1920 a 60fps con sonido...";
 
-      const videoStream = canvas.captureStream(60);
-      const tracks = [...videoStream.getVideoTracks()];
-      if (soundEnabled && audioDest) {
-        tracks.push(...audioDest.stream.getAudioTracks());
-      }
-      const combined = new MediaStream(tracks);
-
-      const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
-        ? "video/webm;codecs=vp9,opus"
-        : "video/webm";
-      const recorder = new MediaRecorder(combined, { mimeType, videoBitsPerSecond: 8_000_000 });
+      const tracks = [...canvas.captureStream(60).getVideoTracks()];
+      if (soundEnabled) tracks.push(...audioDest.stream.getAudioTracks());
+      const { mime, ext } = pickMime();
+      const recorder = new MediaRecorder(new MediaStream(tracks), mime ? { mimeType: mime, videoBitsPerSecond: 10_000_000 } : undefined);
       const chunks = [];
-
-      recorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) chunks.push(e.data);
-      };
-
+      recorder.ondataavailable = (e) => e.data && e.data.size && chunks.push(e.data);
       recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: mimeType });
+        const blob = new Blob(chunks, { type: mime || "video/webm" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `salta-ia-historia-${isLight ? "claro" : "oscuro"}-con-audio-1080x1920.webm`;
+        a.download = `salta-ia-historia-${isLight ? "claro" : "oscuro"}-1080x1920.${ext}`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
         isRecording = false;
         recordBtn.disabled = false;
-        recordBtn.textContent = "⬇ Descargar Video con Sonido (1080×1920)";
-        statusEl.textContent = "¡Video con sonido descargado! Listo para subir a Historias, Reels o WhatsApp.";
+        recordBtn.textContent = "⬇ Descargar Video con Sonido";
+        statusEl.textContent = `¡Video .${ext} descargado! Listo para Historias, Reels o WhatsApp.`;
       };
-
-      startTime = performance.now();
       recorder.start();
-      playBroadcastJingle();
-      setTimeout(() => recorder.stop(), DURATION);
+      restart(true);
+      setTimeout(() => recorder.stop(), DURATION + 80);
     });
 
     document.fonts.ready.then(() => {
