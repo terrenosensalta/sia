@@ -55,13 +55,13 @@
   </div>
 
   <div class="controls">
-    <button class="btn" id="replay-btn" type="button">▶ Reproducir con Sonido (9s)</button>
+    <button class="btn" id="replay-btn" type="button">▶ Reproducir con Sonido (6.5s)</button>
     <button class="btn" id="sound-toggle-btn" type="button">🔊 Sonido: ON</button>
     <button class="btn" id="bg-toggle-btn" type="button">Fondo Oscuro</button>
     <button class="btn btn-red" id="record-btn" type="button">⬇ Descargar Video con Sonido</button>
     <a class="btn" href="../">← Portal</a>
   </div>
-  <div class="status" id="status">Historia 9:16 · 1080×1920 · 60fps · 9 segundos con titulares reales de Salta IA y sonido de noticiero.</div>
+  <div class="status" id="status">Historia 9:16 · 1080×1920 · 60fps · 6.5 segundos · Logo Salta IA estilo noticiero con sonido.</div>
 
   <script>
     if (new URLSearchParams(location.search).get("clean") === "1") document.body.classList.add("clean-mode");
@@ -74,7 +74,7 @@
     const recordBtn = document.getElementById("record-btn");
     const statusEl = document.getElementById("status");
 
-    const W = 1080, H = 1920, DURATION = 9000;
+    const W = 1080, H = 1920, DURATION = 6500;
     const RED = "#FF3B30", PULSE = "#F50538", CRIMSON = "#8C1919", INK = "#0E0F12";
     const CX = W / 2;
 
@@ -211,8 +211,8 @@
       const muted = isLight ? "#52525B" : "rgba(255,255,255,0.7)";
 
       // Outro progress & logo position
-      const outro = easeInOutCubic(seg(t, 7.4, 8.1));
-      const logoY = lerp(680, 800, outro);
+      const outro = easeInOutCubic(seg(t, 4.4, 5.1));
+      const logoY = lerp(740, 700, outro);
 
       // Camera shake on impacts
       const impact = (at, dur, amp) => (t >= at && t <= at + dur ? amp * Math.pow(1 - (t - at) / dur, 2) : 0);
@@ -343,7 +343,7 @@
         ctx.stroke();
 
         // Light sweep across card (clipped)
-        [[2.35, 3.2], [6.6, 7.3]].forEach(([a, b]) => {
+        [[2.35, 3.2], [4.7, 5.4]].forEach(([a, b]) => {
           const sp = seg(t, a, b);
           if (sp <= 0 || sp >= 1) return;
           ctx.save();
@@ -394,7 +394,7 @@
       }
 
       // Slogan words pop: INFORMAR. ANALIZAR. CONECTAR.
-      const sloganA = 1 - seg(t, 7.3, 7.7);
+      const sloganA = 1 - seg(t, 6.0, 6.4);
       if (sloganA > 0) {
         ctx.save();
         ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
@@ -405,7 +405,7 @@
         const tw = ws.reduce((a, b) => a + b, 0) + gap * 2;
         let sx2 = CX - tw / 2;
         words.forEach((w, i) => {
-          const p = seg(t, 2.7 + i * 0.3, 3.0 + i * 0.3);
+          const p = seg(t, 2.5 + i * 0.28, 2.8 + i * 0.28);
           if (p > 0) {
             const sc = lerp(0.55, 1, easeOutBack(p));
             ctx.save();
@@ -422,85 +422,14 @@
         ctx.restore();
       }
 
-      // Headline card: ÚLTIMO MOMENTO cycling real headlines
-      const cardIn = easeOutExpo(seg(t, 3.7, 4.2));
-      const cardOut = easeInCubic(seg(t, 7.3, 7.75));
-      if (cardIn > 0 && cardOut < 1) {
-        const hx = 68, hw = W - 136, hy = 1290 + (1 - cardIn) * 120 + cardOut * 160, hh = 270;
-        ctx.save();
-        ctx.globalAlpha = cardIn * (1 - cardOut);
-        ctx.shadowColor = isLight ? "rgba(14,15,18,0.12)" : "rgba(0,0,0,0.5)";
-        ctx.shadowBlur = 40;
-        ctx.shadowOffsetY = 14;
-        ctx.fillStyle = isLight ? "#FFFFFF" : "#161922";
-        roundRect(hx, hy, hw, hh, 24);
-        ctx.fill();
-        ctx.shadowColor = "transparent";
-        ctx.fillStyle = RED;
-        roundRect(hx, hy, 12, hh, 6);
-        ctx.fill();
-
-        // Tag pill
-        ctx.fillStyle = RED;
-        roundRect(hx + 40, hy - 26, 300, 52, 26);
-        ctx.fill();
-        const blink = 0.5 + 0.5 * Math.abs(Math.sin(t * 5));
-        ctx.fillStyle = `rgba(255,255,255,${blink})`;
-        ctx.beginPath(); ctx.arc(hx + 72, hy, 8, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
-        ctx.textBaseline = "middle";
-        ctx.textAlign = "left";
-        ctx.fillText("ÚLTIMO MOMENTO", hx + 92, hy + 1);
-
-        // Cycling headline with clip wipe
-        const local = Math.max(0, t - 4.0);
-        const idx = Math.min(2, Math.floor(local / 1.1));
-        const lp = local - idx * 1.1;
-        const enter = easeOutExpo(clamp(lp / 0.45));
-        const exit = idx < 2 ? easeInCubic(clamp((lp - 0.9) / 0.2)) : 0;
-        const h = headlines[idx];
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(hx + 30, hy + 40, hw - 60, hh - 70);
-        ctx.clip();
-        const off = (1 - enter) * 70 - exit * 70;
-        ctx.globalAlpha = (1 - exit) * cardIn * (1 - cardOut);
-        ctx.fillStyle = RED;
-        ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
-        ctx.textBaseline = "top";
-        ctx.fillText(h.cat, hx + 44, hy + 52 + off);
-        ctx.fillStyle = fg;
-        ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
-        wrap(h.text, hw - 90, 3).forEach((line, i) => ctx.fillText(line, hx + 44, hy + 90 + i * 54 + off));
-        ctx.restore();
-
-        // Progress bar per headline
-        const pb = clamp(lp / 1.1);
-        ctx.fillStyle = isLight ? "rgba(14,15,18,0.08)" : "rgba(255,255,255,0.1)";
-        roundRect(hx + 44, hy + hh - 24, hw - 88, 6, 3);
-        ctx.fill();
-        ctx.fillStyle = RED;
-        roundRect(hx + 44, hy + hh - 24, (hw - 88) * pb, 6, 3);
-        ctx.fill();
-
-        // Index dots
-        for (let d = 0; d < 3; d++) {
-          ctx.fillStyle = d === idx ? RED : isLight ? "rgba(14,15,18,0.18)" : "rgba(255,255,255,0.25)";
-          ctx.beginPath(); ctx.arc(hx + hw - 90 + d * 22, hy, 6, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.restore();
-      }
-
       // Outro CTA
-      const ctaP = easeOutExpo(seg(t, 7.8, 8.35));
+      const ctaP = easeOutExpo(seg(t, 3.85, 4.45));
       if (ctaP > 0) {
         ctx.save();
         ctx.globalAlpha = ctaP;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        const cy = 1270 + (1 - ctaP) * 40;
+        const cy = 1280 + (1 - ctaP) * 40;
         ctx.fillStyle = muted;
         ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
         ctx.fillText("SEGUINOS EN REDES", CX, cy);
@@ -635,8 +564,8 @@
       }
 
       // Final loop fade
-      if (t > 8.6) {
-        const f = seg(t, 8.6, 9.0);
+      if (t > 6.1) {
+        const f = seg(t, 6.1, 6.5);
         ctx.fillStyle = isLight ? `rgba(250,249,247,${f})` : `rgba(9,10,15,${f})`;
         ctx.fillRect(0, 0, W, H);
       }
@@ -698,8 +627,8 @@
       comp.threshold.value = -14; comp.ratio.value = 4;
       const master = audioCtx.createGain();
       master.gain.setValueAtTime(0.9, n0);
-      master.gain.setValueAtTime(0.9, n0 + 8.5);
-      master.gain.exponentialRampToValueAtTime(0.0001, n0 + 8.98);
+      master.gain.setValueAtTime(0.9, n0 + 6.0);
+      master.gain.exponentialRampToValueAtTime(0.0001, n0 + 6.48);
       master.connect(comp);
       comp.connect(audioCtx.destination);
       comp.connect(audioDest);
@@ -731,38 +660,25 @@
         o.detune.value = (Math.random() - 0.5) * 12;
         lp.type = "lowpass";
         lp.frequency.setValueAtTime(500, n0 + 2);
-        lp.frequency.linearRampToValueAtTime(900, n0 + 6);
+        lp.frequency.linearRampToValueAtTime(900, n0 + 4.8);
         g.gain.setValueAtTime(0.0001, n0 + 2);
         g.gain.linearRampToValueAtTime(0.05, n0 + 2.6);
-        g.gain.setValueAtTime(0.05, n0 + 8.2);
-        g.gain.exponentialRampToValueAtTime(0.0001, n0 + 8.9);
+        g.gain.setValueAtTime(0.05, n0 + 5.7);
+        g.gain.exponentialRampToValueAtTime(0.0001, n0 + 6.4);
         o.connect(lp); lp.connect(g); g.connect(master);
-        o.start(n0 + 2); o.stop(n0 + 9);
+        o.start(n0 + 2); o.stop(n0 + 6.5);
       });
 
       // Slogan pops
-      [2.7, 3.0, 3.3].forEach((d, i) => tone(master, n0 + d, [659.25, 783.99, 987.77][i], 0.18, 0.16, "square"));
-
-      // News bed: kick + hats from 3.7s
-      for (let b = 0; b < 8; b++) {
-        const at = n0 + 3.7 + b * 0.5;
-        tone(master, at, 115, 0.18, 0.4, "sine", 45);
-        noiseHit(master, at + 0.25, 0.05, 0.06, "highpass", 7000);
-      }
-
-      // Headline change blips
-      [4.0, 5.1, 6.2].forEach((d) => {
-        noiseHit(master, n0 + d, 0.22, 0.12, "highpass", 2000, 6000);
-        tone(master, n0 + d + 0.05, 1567.98, 0.25, 0.1, "sine");
-      });
+      [2.5, 2.78, 3.06].forEach((d, i) => tone(master, n0 + d, [659.25, 783.99, 987.77][i], 0.18, 0.16, "square"));
 
       // Telemetry ticks
-      for (let k = 0; k < 18; k++) tone(master, n0 + 2.2 + k * 0.28, k % 2 ? 1320 : 1760, 0.04, 0.03, "sine");
+      for (let k = 0; k < 10; k++) tone(master, n0 + 2.2 + k * 0.28, k % 2 ? 1320 : 1760, 0.04, 0.03, "sine");
 
       // Outro whoosh + resolve arpeggio
-      noiseHit(master, n0 + 7.25, 0.55, 0.25, "bandpass", 3000, 300);
-      [[7.85, 587.33], [7.95, 739.99], [8.05, 880], [8.15, 1174.66]].forEach(([d, f]) => tone(master, n0 + d, f, 0.9, 0.18, "sine"));
-      tone(master, n0 + 7.85, 73.42, 1.0, 0.35, "sine");
+      noiseHit(master, n0 + 3.85, 0.45, 0.2, "bandpass", 2600, 350);
+      [[4.9, 587.33], [5.0, 739.99], [5.1, 880], [5.2, 1174.66]].forEach(([d, f]) => tone(master, n0 + d, f, 0.9, 0.18, "sine"));
+      tone(master, n0 + 4.9, 73.42, 1.0, 0.35, "sine");
     }
 
     // ---------- Loop & controls ----------
@@ -812,7 +728,7 @@
       ensureAudio();
       isRecording = true;
       recordBtn.disabled = true;
-      recordBtn.textContent = "⏺ Grabando 9s...";
+      recordBtn.textContent = "⏺ Grabando 6.5s...";
       statusEl.textContent = "Generando video 1080×1920 a 60fps con sonido...";
 
       const tracks = [...canvas.captureStream(60).getVideoTracks()];
